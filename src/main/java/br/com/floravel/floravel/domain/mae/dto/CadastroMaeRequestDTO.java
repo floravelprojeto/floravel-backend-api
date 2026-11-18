@@ -1,6 +1,7 @@
 package br.com.floravel.floravel.domain.mae.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
@@ -44,4 +45,7 @@ public class CadastroMaeRequestDTO {
     @Past(message = "A data de nascimento deve ser uma data válida no passado")
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate dataNascimento;
+
+    @Valid
+    private ResponsavelLegalDTO responsavel;
 }

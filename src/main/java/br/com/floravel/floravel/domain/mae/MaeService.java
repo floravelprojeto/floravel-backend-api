@@ -23,10 +23,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class MaeService {
 
+    private static final int IDADE_MINIMA_ABSOLUTA = 13;
+    private static final int IDADE_MAXIMA_MATERNA = 80;
+    private static final int IDADE_MAIORIDADE = 18;
+
     private final MaeRepository maeRepository;
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthService authService;
+    private final ResponsavelLegalRepository responsavelLegalRepository;
 
     @Transactional
     public MaeResponseDTO cadastrarMae(CadastroMaeRequestDTO dto) {
@@ -39,6 +44,20 @@ public class MaeService {
 
         // Regra de Negócio: Validação de faixa etária biológica compatível caso data informada
         validarDataNascimento(dto.getDataNascimento());
+
+        // Regra de Negócio: Mães menores de idade (13 a 17 anos) exigem consentimento do responsável legal
+        if (dto.getDataNascimento() != null) {
+            int idade = Period.between(dto.getDataNascimento(), LocalDate.now()).getYears();
+            if (idade < IDADE_MAIORIDADE) {
+                if (dto.getResponsavel() == null
+                        || dto.getResponsavel().getNome() == null || dto.getResponsavel().getNome().isBlank()
+                        || dto.getResponsavel().getCpf() == null || dto.getResponsavel().getCpf().isBlank()
+                        || dto.getResponsavel().getParentesco() == null || dto.getResponsavel().getParentesco().isBlank()
+                        || dto.getResponsavel().getTelefone() == null || dto.getResponsavel().getTelefone().isBlank()) {
+                    throw new RegraDeNegocioException("Para mães menores de 18 anos, é obrigatório informar os dados do responsável legal com consentimento.");
+                }
+            }
+        }
 
         Usuario usuario = Usuario.builder()
                 .nome(dto.getNome().trim())
@@ -57,6 +76,25 @@ public class MaeService {
                 .build();
 
         Mae maeSalva = maeRepository.save(mae);
+
+        // Se a mãe for menor de idade, persiste o responsável legal na tabela desacoplada
+        if (dto.getDataNascimento() != null) {
+            int idade = Period.between(dto.getDataNascimento(), LocalDate.now()).getYears();
+            if (idade < IDADE_MAIORIDADE && dto.getResponsavel() != null) {
+                ResponsavelLegal responsavel = ResponsavelLegal.builder()
+                        .mae(maeSalva)
+                        .nome(dto.getResponsavel().getNome().trim())
+                        .cpf(dto.getResponsavel().getCpf().trim())
+                        .parentesco(dto.getResponsavel().getParentesco().trim())
+                        .telefone(dto.getResponsavel().getTelefone().trim())
+                        .email(dto.getResponsavel().getEmail() != null && !dto.getResponsavel().getEmail().isBlank()
+                                ? dto.getResponsavel().getEmail().trim().toLowerCase() : null)
+                        .consentimentoAceito(dto.getResponsavel().getConsentimentoAceito() != null
+                                ? dto.getResponsavel().getConsentimentoAceito() : true)
+                        .build();
+                responsavelLegalRepository.save(responsavel);
+            }
+        }
 
         // Dispara geração e envio do código de 6 dígitos para o e-mail cadastrado
         authService.gerarEEnviarCodigoConfirmacao(maeSalva.getUsuario());
@@ -122,6 +160,7 @@ public class MaeService {
     public void excluirMae(String id) {
         Mae mae = maeRepository.findById(id)
                 .orElseThrow(() -> MaeNaoEncontradaException.porId(id));
+        responsavelLegalRepository.findByMaeId(id).ifPresent(responsavelLegalRepository::delete);
         maeRepository.delete(mae);
     }
 
@@ -134,11 +173,11 @@ public class MaeService {
         }
 
         int idade = Period.between(dataNascimento, hoje).getYears();
-        if (idade < 10) {
-            throw new RegraDeNegocioException("Data de nascimento inválida: idade incompatível para cadastro materno.");
+        if (idade < IDADE_MINIMA_ABSOLUTA) {
+            throw new RegraDeNegocioException("Data de nascimento inválida: idade incompatível para cadastro materno (mínimo de 13 anos).");
         }
-        if (idade > 120) {
-            throw new RegraDeNegocioException("Data de nascimento inválida: favor informar uma data válida.");
+        if (idade > IDADE_MAXIMA_MATERNA) {
+            throw new RegraDeNegocioException("Data de nascimento inválida: idade incompatível para cadastro materno (máximo de 80 anos).");
         }
     }
 }

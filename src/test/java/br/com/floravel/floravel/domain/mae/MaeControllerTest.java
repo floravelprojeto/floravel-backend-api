@@ -3,6 +3,7 @@ package br.com.floravel.floravel.domain.mae;
 import br.com.floravel.floravel.common.exception.GlobalExceptionHandler;
 import br.com.floravel.floravel.domain.auth.TokenConfirmacaoEmailRepository;
 import br.com.floravel.floravel.domain.mae.dto.CadastroMaeRequestDTO;
+import br.com.floravel.floravel.domain.mae.dto.ResponsavelLegalDTO;
 import br.com.floravel.floravel.domain.usuario.UsuarioRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
@@ -41,6 +42,9 @@ class MaeControllerTest {
     @Autowired
     private TokenConfirmacaoEmailRepository tokenRepository;
 
+    @Autowired
+    private ResponsavelLegalRepository responsavelLegalRepository;
+
     @BeforeEach
     void setUp() {
         objectMapper = new ObjectMapper();
@@ -51,6 +55,7 @@ class MaeControllerTest {
                 .build();
 
         tokenRepository.deleteAll();
+        responsavelLegalRepository.deleteAll();
         maeRepository.deleteAll();
         usuarioRepository.deleteAll();
     }
@@ -166,5 +171,71 @@ class MaeControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.nome").value("Beatriz Lima"))
                 .andExpect(jsonPath("$.email").value("beatriz.lima@email.com"));
+    }
+
+    @Test
+    @DisplayName("Deve cadastrar mãe menor de idade (13 a 17 anos) com responsável legal")
+    void deveCadastrarMaeMenorDeIdadeComResponsavelLegal() throws Exception {
+        ResponsavelLegalDTO responsavelDTO = ResponsavelLegalDTO.builder()
+                .nome("Maria Silva (Mãe da Menor)")
+                .cpf("123.456.789-00")
+                .parentesco("Mãe")
+                .telefone("(11) 91234-5678")
+                .email("maria.responsavel@email.com")
+                .consentimentoAceito(true)
+                .build();
+
+        CadastroMaeRequestDTO request = CadastroMaeRequestDTO.builder()
+                .nome("Jovem Adolescente")
+                .email("adolescente@email.com")
+                .senha("senha123")
+                .dataNascimento(LocalDate.now().minusYears(16)) // 16 anos
+                .responsavel(responsavelDTO)
+                .build();
+
+        mockMvc.perform(post("/api/maes")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.nome").value("Jovem Adolescente"))
+                .andExpect(jsonPath("$.email").value("adolescente@email.com"));
+    }
+
+    @Test
+    @DisplayName("Deve retornar 422 ao tentar cadastrar mãe menor de 18 anos sem responsável legal")
+    void deveRetornar422ParaMaeMenorSemResponsavel() throws Exception {
+        CadastroMaeRequestDTO request = CadastroMaeRequestDTO.builder()
+                .nome("Adolescente Sem Responsavel")
+                .email("sem.responsavel@email.com")
+                .senha("senha123")
+                .dataNascimento(LocalDate.now().minusYears(15)) // 15 anos
+                .build();
+
+        mockMvc.perform(post("/api/maes")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.status").value(422))
+                .andExpect(jsonPath("$.error").value("Regra de Negócio Violada"))
+                .andExpect(jsonPath("$.message", containsString("responsável legal")));
+    }
+
+    @Test
+    @DisplayName("Deve retornar 422 para idade superior ao limite biológico máximo de 80 anos")
+    void deveRetornar422ParaIdadeAcimaDe80Anos() throws Exception {
+        CadastroMaeRequestDTO request = CadastroMaeRequestDTO.builder()
+                .nome("Idosa Acima Limite")
+                .email("idosa@email.com")
+                .senha("senha123")
+                .dataNascimento(LocalDate.now().minusYears(85)) // 85 anos
+                .build();
+
+        mockMvc.perform(post("/api/maes")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.status").value(422))
+                .andExpect(jsonPath("$.error").value("Regra de Negócio Violada"))
+                .andExpect(jsonPath("$.message", containsString("idade incompatível")));
     }
 }
