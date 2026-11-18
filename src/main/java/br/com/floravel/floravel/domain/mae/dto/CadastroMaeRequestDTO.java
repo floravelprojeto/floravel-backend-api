@@ -46,6 +46,9 @@ public class CadastroMaeRequestDTO {
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate dataNascimento;
 
+    @Size(max = 14, message = "O CPF não pode exceder 14 caracteres")
+    private String cpf;
+
     @Valid
     private ResponsavelLegalDTO responsavel;
 }

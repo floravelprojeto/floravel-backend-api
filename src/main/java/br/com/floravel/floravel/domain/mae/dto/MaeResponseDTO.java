@@ -25,6 +25,10 @@ public class MaeResponseDTO {
     private String estado;
     private String tipoPerfil;
     private Boolean emailVerificado;
+    private String cpfMascarado;
+    private Boolean identidadeVerificadaGov;
+    private Boolean menorIdadeSinalizadaClinico;
+    private String statusSalvaguarda;
 
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate dataNascimento;
@@ -47,6 +51,10 @@ public class MaeResponseDTO {
                 .estado(usuario != null ? usuario.getEstado() : null)
                 .tipoPerfil(usuario != null && usuario.getTipoPerfil() != null ? usuario.getTipoPerfil().name() : null)
                 .emailVerificado(usuario != null && usuario.getEmailVerificado() != null ? usuario.getEmailVerificado() : false)
+                .cpfMascarado(mae.getCpfMascarado())
+                .identidadeVerificadaGov(mae.getIdentidadeVerificadaGov() != null ? mae.getIdentidadeVerificadaGov() : false)
+                .menorIdadeSinalizadaClinico(mae.getMenorIdadeSinalizadaClinico() != null ? mae.getMenorIdadeSinalizadaClinico() : false)
+                .statusSalvaguarda(mae.getStatusSalvaguarda() != null ? mae.getStatusSalvaguarda() : "REGULAR")
                 .dataNascimento(mae.getDataNascimento())
                 .dataCriacao(usuario != null ? usuario.getDataCriacao() : null)
                 .build();

@@ -26,4 +26,19 @@ public class Mae {
 
     @Column(name = "data_nascimento")
     private LocalDate dataNascimento;
+
+    @Column(name = "cpf_mascarado", length = 14)
+    private String cpfMascarado;
+
+    @Builder.Default
+    @Column(name = "identidade_verificada_gov", nullable = false)
+    private Boolean identidadeVerificadaGov = false;
+
+    @Builder.Default
+    @Column(name = "menor_idade_sinalizada_clinico", nullable = false)
+    private Boolean menorIdadeSinalizadaClinico = false;
+
+    @Builder.Default
+    @Column(name = "status_salvaguarda", length = 50, nullable = false)
+    private String statusSalvaguarda = "REGULAR";
 }

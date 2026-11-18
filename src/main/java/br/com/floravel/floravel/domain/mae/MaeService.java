@@ -5,11 +5,16 @@ import br.com.floravel.floravel.domain.auth.AuthService;
 import br.com.floravel.floravel.domain.mae.dto.AtualizacaoMaeRequestDTO;
 import br.com.floravel.floravel.domain.mae.dto.CadastroMaeRequestDTO;
 import br.com.floravel.floravel.domain.mae.dto.MaeResponseDTO;
+import br.com.floravel.floravel.domain.mae.dto.SinalizacaoMenorRequestDTO;
 import br.com.floravel.floravel.domain.mae.exception.EmailJaCadastradoException;
 import br.com.floravel.floravel.domain.mae.exception.MaeNaoEncontradaException;
 import br.com.floravel.floravel.domain.usuario.TipoPerfil;
 import br.com.floravel.floravel.domain.usuario.Usuario;
 import br.com.floravel.floravel.domain.usuario.UsuarioRepository;
+import br.com.floravel.floravel.domain.validacaogoverno.CpfUtil;
+import br.com.floravel.floravel.domain.validacaogoverno.ValidacaoGovernoService;
+import br.com.floravel.floravel.domain.validacaogoverno.dto.GovernoValidacaoRequestDTO;
+import br.com.floravel.floravel.domain.validacaogoverno.dto.GovernoValidacaoResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -32,6 +37,7 @@ public class MaeService {
     private final PasswordEncoder passwordEncoder;
     private final AuthService authService;
     private final ResponsavelLegalRepository responsavelLegalRepository;
+    private final ValidacaoGovernoService validacaoGovernoService;
 
     @Transactional
     public MaeResponseDTO cadastrarMae(CadastroMaeRequestDTO dto) {
@@ -42,12 +48,39 @@ public class MaeService {
             throw new EmailJaCadastradoException(emailNormalizado);
         }
 
+        LocalDate dataNascimentoEfetiva = dto.getDataNascimento();
+        String cpfMascarado = null;
+        boolean identidadeVerificadaGov = false;
+
+        // Integração com Validação Governamental (Receita Federal / Serpro / Gov.br) quando CPF é informado
+        if (dto.getCpf() != null && !dto.getCpf().isBlank()) {
+            GovernoValidacaoResponseDTO govResp = validacaoGovernoService.validarIdentidade(
+                    GovernoValidacaoRequestDTO.builder()
+                            .cpf(dto.getCpf())
+                            .dataNascimentoInformada(dto.getDataNascimento())
+                            .nomeInformado(dto.getNome())
+                            .build()
+            );
+
+            if (!govResp.isCpfValido() || !govResp.isAprovadoParaCadastroMae()) {
+                throw new RegraDeNegocioException(govResp.getMensagemClinicaEtica());
+            }
+
+            if (govResp.getDadosCidadao() != null && govResp.getDadosCidadao().getDataNascimentoOficial() != null) {
+                dataNascimentoEfetiva = govResp.getDadosCidadao().getDataNascimentoOficial();
+            }
+            cpfMascarado = CpfUtil.mascararLgpd(dto.getCpf());
+            identidadeVerificadaGov = true;
+        }
+
         // Regra de Negócio: Validação de faixa etária biológica compatível caso data informada
-        validarDataNascimento(dto.getDataNascimento());
+        validarDataNascimento(dataNascimentoEfetiva);
+
+        String statusSalvaguarda = "REGULAR";
 
         // Regra de Negócio: Mães menores de idade (13 a 17 anos) exigem consentimento do responsável legal
-        if (dto.getDataNascimento() != null) {
-            int idade = Period.between(dto.getDataNascimento(), LocalDate.now()).getYears();
+        if (dataNascimentoEfetiva != null) {
+            int idade = Period.between(dataNascimentoEfetiva, LocalDate.now()).getYears();
             if (idade < IDADE_MAIORIDADE) {
                 if (dto.getResponsavel() == null
                         || dto.getResponsavel().getNome() == null || dto.getResponsavel().getNome().isBlank()
@@ -56,6 +89,7 @@ public class MaeService {
                         || dto.getResponsavel().getTelefone() == null || dto.getResponsavel().getTelefone().isBlank()) {
                     throw new RegraDeNegocioException("Para mães menores de 18 anos, é obrigatório informar os dados do responsável legal com consentimento.");
                 }
+                statusSalvaguarda = "RESPONSAVEL_VALIDADO";
             }
         }
 
@@ -72,14 +106,18 @@ public class MaeService {
 
         Mae mae = Mae.builder()
                 .usuario(usuario)
-                .dataNascimento(dto.getDataNascimento())
+                .dataNascimento(dataNascimentoEfetiva)
+                .cpfMascarado(cpfMascarado)
+                .identidadeVerificadaGov(identidadeVerificadaGov)
+                .menorIdadeSinalizadaClinico(false)
+                .statusSalvaguarda(statusSalvaguarda)
                 .build();
 
         Mae maeSalva = maeRepository.save(mae);
 
         // Se a mãe for menor de idade, persiste o responsável legal na tabela desacoplada
-        if (dto.getDataNascimento() != null) {
-            int idade = Period.between(dto.getDataNascimento(), LocalDate.now()).getYears();
+        if (dataNascimentoEfetiva != null) {
+            int idade = Period.between(dataNascimentoEfetiva, LocalDate.now()).getYears();
             if (idade < IDADE_MAIORIDADE && dto.getResponsavel() != null) {
                 ResponsavelLegal responsavel = ResponsavelLegal.builder()
                         .mae(maeSalva)
@@ -154,6 +192,32 @@ public class MaeService {
 
         Mae maeAtualizada = maeRepository.save(mae);
         return MaeResponseDTO.fromEntity(maeAtualizada);
+    }
+
+    @Transactional
+    public MaeResponseDTO sinalizarMenorClinico(String id, SinalizacaoMenorRequestDTO dto) {
+        Mae mae = maeRepository.findById(id)
+                .orElseThrow(() -> MaeNaoEncontradaException.porId(id));
+
+        mae.setMenorIdadeSinalizadaClinico(true);
+        mae.setStatusSalvaguarda("AGUARDANDO_RESPONSAVEL_ECA");
+
+        if (dto != null
+                && dto.getResponsavelNome() != null && !dto.getResponsavelNome().isBlank()
+                && dto.getResponsavelTelefone() != null && !dto.getResponsavelTelefone().isBlank()) {
+            ResponsavelLegal responsavel = responsavelLegalRepository.findByMaeId(id)
+                    .orElse(ResponsavelLegal.builder().mae(mae).cpf("000.000.000-00").consentimentoAceito(false).build());
+            responsavel.setNome(dto.getResponsavelNome().trim());
+            responsavel.setTelefone(dto.getResponsavelTelefone().trim());
+            responsavel.setParentesco(
+                    dto.getResponsavelParentesco() != null && !dto.getResponsavelParentesco().isBlank()
+                            ? dto.getResponsavelParentesco().trim() : "Responsável Legal"
+            );
+            responsavelLegalRepository.save(responsavel);
+        }
+
+        Mae maeSalva = maeRepository.save(mae);
+        return MaeResponseDTO.fromEntity(maeSalva);
     }
 
     @Transactional

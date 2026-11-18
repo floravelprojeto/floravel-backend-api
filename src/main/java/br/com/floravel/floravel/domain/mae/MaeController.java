@@ -3,6 +3,7 @@ package br.com.floravel.floravel.domain.mae;
 import br.com.floravel.floravel.domain.mae.dto.AtualizacaoMaeRequestDTO;
 import br.com.floravel.floravel.domain.mae.dto.CadastroMaeRequestDTO;
 import br.com.floravel.floravel.domain.mae.dto.MaeResponseDTO;
+import br.com.floravel.floravel.domain.mae.dto.SinalizacaoMenorRequestDTO;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -57,6 +58,14 @@ public class MaeController {
     ) {
         MaeResponseDTO maeAtualizada = maeService.atualizarMae(id, dto);
         return ResponseEntity.ok(maeAtualizada);
+    }
+
+    @PatchMapping("/{id}/sinalizar-menor")
+    public ResponseEntity<MaeResponseDTO> sinalizarMenorClinico(
+            @PathVariable String id,
+            @RequestBody(required = false) SinalizacaoMenorRequestDTO dto
+    ) {
+        return ResponseEntity.ok(maeService.sinalizarMenorClinico(id, dto));
     }
 
     @DeleteMapping("/{id}")

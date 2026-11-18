@@ -95,3 +95,21 @@
 | `POST` | `/api/feedbacks/reuniao` | Avalia encontro com 1 a 5 estrelas | Comentário em texto (`oQueAchouTexto`) é **opcional**; nome é anonimizado automaticamente (`"Mariana S."`). |
 | `GET` | `/api/feedbacks/mural` | Lista avaliações públicas anonimizadas | Exibidas no perfil da psicóloga correspondente |
 | `GET` | `/api/health` | Healthcheck de produção para AWS | Retorna status `UP` e políticas arquiteturais ativas |
+
+---
+
+## 10. Validação Governamental & Salvaguarda Clínica ECA (`/api/governo` & `/api/maes`)
+
+> **Provedores Suportados:** Modo `SIMULADO` (homologação / Demo Day) ou `SERPRO` (API oficial via variáveis `FLORAVEL_GOVERNO_PROVIDER`, `FLORAVEL_GOVERNO_SERPRO_URL` e `FLORAVEL_GOVERNO_SERPRO_TOKEN`).
+
+| Método | Rota | Descrição | Regra de Negócio |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/governo/validar-identidade` | Consulta cruzada de CPF, data de nascimento e sexo civil | Valida CPF (Módulo 11), impede fraude de menoridade corrigindo a data pela Receita Federal, ativa ECA Art. 17 se `13–17` anos e protege o **Espaço Seguro das Mães** bloqueando `sexo = "M"`. |
+| `GET` | `/api/governo/status-integracao` | Retorna o provedor governamental ativo e regras de proteção | Permite verificar dinamicamente se o ambiente está em `SIMULADO_DEMO_DAY` ou `SERPRO_DATAVALID_LIVE`. |
+| `PATCH` | `/api/maes/{id}/sinalizar-menor` | Sinalização clínica pela psicóloga durante atendimento | Marca `menor_idade_sinalizada_clinico = true` e `status_salvaguarda = "AGUARDANDO_RESPONSAVEL_ECA"` sem registrar evoluções médicas (Zero Prontuário). |
+
+### CPFs Válidos para Simulação no Demo Day:
+* `39053344705` — Mulher adulta aprovada (`sexo: "F"`, 28 anos)
+* `14582931065` — Adolescente (`sexo: "F"`, 15 anos): detecta fraude caso tente declarar idade adulta e abre consentimento ECA Art. 17
+* `52998224725` — Homem cis (`sexo: "M"`): bloqueado das rodas comunitárias pelo filtro ético de Espaço Seguro
+* `28491053093` — Infância (`sexo: "F"`, 11 anos): bloqueia auto-cadastro e exibe Disque 100 / Conselho Tutelar / CRAS

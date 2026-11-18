@@ -70,7 +70,8 @@ public class OpenApiSwaggerController {
                 Map.of("name", "6. Moderação & Disjuntor de Sala", "description", "Canal de denúncias, Velocity Checks (7/30 dias), Disjuntor de Sala (>= 3 em 2 min) e Matchmaking Seguro"),
                 Map.of("name", "7. Engenharia Financeira & Split", "description", "Webhook idempotente, Split de Pagamento ético (R$ 15-20 / R$ 80) sem bitributação e regra de estorno (2h)"),
                 Map.of("name", "8. RH Corporativo B2B & K-Anonimato", "description", "Emissão de convites com portabilidade, Muralha de Fogo LGPD e relatório com K-Anonimato (K >= 5)"),
-                Map.of("name", "9. Feedbacks & Healthcheck AWS", "description", "Avaliações pós-reunião com texto opcional, anonimização automática e monitoramento de saúde AWS")
+                Map.of("name", "9. Feedbacks & Healthcheck AWS", "description", "Avaliações pós-reunião com texto opcional, anonimização automática e monitoramento de saúde AWS"),
+                Map.of("name", "10. Validação Governamental & Salvaguarda ECA", "description", "Consulta cruzada CPF/Data/Sexo (Receita Federal/Serpro/Gov.br), anti-fraude de idade e sinalização clínica de menor")
         ));
 
         Map<String, Object> paths = new LinkedHashMap<>();
@@ -160,6 +161,21 @@ public class OpenApiSwaggerController {
         ));
         paths.put("/api/health", Map.of(
                 "get", getEndpoint("9. Feedbacks & Healthcheck AWS", "Healthcheck AWS (RDS / App Runner / Load Balancer) e políticas ativas")
+        ));
+
+        paths.put("/api/governo/validar-identidade", Map.of(
+                "post", endpoint("10. Validação Governamental & Salvaguarda ECA",
+                        "Validar CPF, data de nascimento (anti-fraude de idade) e sexo civil (proteção Espaço Seguro) junto ao provedor governamental",
+                        Map.of("cpf", "39053344705", "dataNascimentoInformada", "1996-05-20", "nomeInformado", "Mariana Silva"))
+        ));
+        paths.put("/api/governo/status-integracao", Map.of(
+                "get", getEndpoint("10. Validação Governamental & Salvaguarda ECA",
+                        "Consultar status do provedor governamental ativo (SIMULADO vs SERPRO_DATAVALID_LIVE) e CPFs de homologação")
+        ));
+        paths.put("/api/maes/{id}/sinalizar-menor", Map.of(
+                "patch", endpoint("10. Validação Governamental & Salvaguarda ECA",
+                        "Sinalizar clinicamente mãe adolescente identificada em atendimento pela psicóloga (ativa proteção ECA Art. 17)",
+                        Map.of("responsavelNome", "Maria Mendes", "responsavelTelefone", "(11) 99999-0000", "responsavelParentesco", "Mãe"))
         ));
 
         spec.put("paths", paths);
