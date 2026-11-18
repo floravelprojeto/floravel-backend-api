@@ -2,6 +2,7 @@ package br.com.floravel.floravel.domain.auth;
 
 import br.com.floravel.floravel.common.exception.GlobalExceptionHandler;
 import br.com.floravel.floravel.domain.auth.dto.ConfirmarEmailRequestDTO;
+import br.com.floravel.floravel.domain.auth.dto.LoginRequestDTO;
 import br.com.floravel.floravel.domain.auth.dto.ReenviarCodigoRequestDTO;
 import br.com.floravel.floravel.domain.mae.Mae;
 import br.com.floravel.floravel.domain.mae.MaeRepository;
@@ -158,5 +159,31 @@ class AuthControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.email").value("ana.reenvio@email.com"))
                 .andExpect(jsonPath("$.mensagem").exists());
+    }
+
+    @Test
+    @DisplayName("Deve realizar login com sucesso e retornar tokenSessao e perfilId")
+    void deveRealizarLoginComSucesso() throws Exception {
+        Usuario usuario = Usuario.builder()
+                .nome("Mariana Login")
+                .email("mariana.login@email.com")
+                .senha("senhaSegura123")
+                .tipoPerfil(TipoPerfil.MAE)
+                .emailVerificado(true)
+                .build();
+        usuarioRepository.save(usuario);
+
+        LoginRequestDTO loginDto = LoginRequestDTO.builder()
+                .email("mariana.login@email.com")
+                .senha("senhaSegura123")
+                .build();
+
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(loginDto)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("mariana.login@email.com"))
+                .andExpect(jsonPath("$.tipoPerfil").value("MAE"))
+                .andExpect(jsonPath("$.tokenSessao").isNotEmpty());
     }
 }

@@ -2,6 +2,8 @@ package br.com.floravel.floravel.domain.auth;
 
 import br.com.floravel.floravel.domain.auth.dto.ConfirmarEmailRequestDTO;
 import br.com.floravel.floravel.domain.auth.dto.ConfirmarEmailResponseDTO;
+import br.com.floravel.floravel.domain.auth.dto.LoginRequestDTO;
+import br.com.floravel.floravel.domain.auth.dto.LoginResponseDTO;
 import br.com.floravel.floravel.domain.auth.dto.ReenviarCodigoRequestDTO;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +16,11 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final AuthService authService;
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponseDTO> login(@Valid @RequestBody LoginRequestDTO dto) {
+        return ResponseEntity.ok(authService.autenticar(dto));
+    }
 
     @PostMapping("/confirmar-email")
     public ResponseEntity<ConfirmarEmailResponseDTO> confirmarEmail(

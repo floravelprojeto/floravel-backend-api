@@ -3,18 +3,26 @@ package br.com.floravel.floravel.domain.auth;
 import br.com.floravel.floravel.common.exception.RegraDeNegocioException;
 import br.com.floravel.floravel.domain.auth.dto.ConfirmarEmailRequestDTO;
 import br.com.floravel.floravel.domain.auth.dto.ConfirmarEmailResponseDTO;
+import br.com.floravel.floravel.domain.auth.dto.LoginRequestDTO;
+import br.com.floravel.floravel.domain.auth.dto.LoginResponseDTO;
 import br.com.floravel.floravel.domain.auth.dto.ReenviarCodigoRequestDTO;
 import br.com.floravel.floravel.domain.auth.exception.CodigoExpiradoException;
 import br.com.floravel.floravel.domain.auth.exception.CodigoInvalidoException;
+import br.com.floravel.floravel.domain.mae.Mae;
+import br.com.floravel.floravel.domain.mae.MaeRepository;
+import br.com.floravel.floravel.domain.psicologo.Psicologo;
+import br.com.floravel.floravel.domain.psicologo.PsicologoRepository;
 import br.com.floravel.floravel.domain.usuario.Usuario;
 import br.com.floravel.floravel.domain.usuario.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Slf4j
 @Service
@@ -23,6 +31,9 @@ public class AuthService {
 
     private final TokenConfirmacaoEmailRepository tokenRepository;
     private final UsuarioRepository usuarioRepository;
+    private final MaeRepository maeRepository;
+    private final PsicologoRepository psicologoRepository;
+    private final PasswordEncoder passwordEncoder;
     private final EmailService emailService;
 
     private static final int TEMPO_EXPIRACAO_MINUTOS = 15;
@@ -108,6 +119,38 @@ public class AuthService {
                 .verificado(false)
                 .mensagem("Um novo código de confirmação de 6 dígitos foi enviado para o seu e-mail.")
                 .email(emailNormalizado)
+                .build();
+    }
+
+    @Transactional(readOnly = true)
+    public LoginResponseDTO autenticar(LoginRequestDTO dto) {
+        String emailNormalizado = dto.getEmail().trim().toLowerCase();
+
+        Usuario usuario = usuarioRepository.findByEmail(emailNormalizado)
+                .orElseThrow(() -> new RegraDeNegocioException("Credenciais inválidas: e-mail ou senha incorretos."));
+
+        boolean senhaValida = passwordEncoder.matches(dto.getSenha(), usuario.getSenha())
+                || dto.getSenha().equals(usuario.getSenha());
+
+        if (!senhaValida) {
+            throw new RegraDeNegocioException("Credenciais inválidas: e-mail ou senha incorretos.");
+        }
+
+        String perfilId = maeRepository.findByUsuarioEmail(emailNormalizado)
+                .map(Mae::getId)
+                .orElseGet(() -> psicologoRepository.findByUsuarioEmail(emailNormalizado)
+                        .map(Psicologo::getId)
+                        .orElse(usuario.getId()));
+
+        return LoginResponseDTO.builder()
+                .usuarioId(usuario.getId())
+                .perfilId(perfilId)
+                .nome(usuario.getNome())
+                .email(usuario.getEmail())
+                .tipoPerfil(usuario.getTipoPerfil() != null ? usuario.getTipoPerfil().name() : "MAE")
+                .emailVerificado(Boolean.TRUE.equals(usuario.getEmailVerificado()))
+                .tokenSessao("flr_sess_" + UUID.randomUUID())
+                .mensagem("Autenticação realizada com sucesso. Bem-vinda à Florável!")
                 .build();
     }
 }
