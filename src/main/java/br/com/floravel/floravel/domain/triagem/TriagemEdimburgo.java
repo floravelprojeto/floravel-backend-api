@@ -10,7 +10,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "triagem_edimburgo")
+@Table(
+    name = "triagem_edimburgo",
+    indexes = {
+        @Index(name = "idx_triagem_mae_data", columnList = "mae_id, data_realizacao")
+    }
+)
 @Getter
 @Setter
 @NoArgsConstructor
