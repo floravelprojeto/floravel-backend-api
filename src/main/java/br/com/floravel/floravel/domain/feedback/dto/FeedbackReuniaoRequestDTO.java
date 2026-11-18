@@ -29,7 +29,7 @@ public class FeedbackReuniaoRequestDTO {
     @NotBlank(message = "Informe se a reunião atendeu às suas expectativas ('sim', 'parcialmente', 'nao').")
     private String atendeuExpectativa;
 
-    @NotBlank(message = "Por favor, compartilhe brevemente o que achou da reunião.")
+    // Comentário em texto livre é opcional (a mãe pode avaliar apenas com estrelas)
     private String oQueAchouTexto;
 
     @Builder.Default

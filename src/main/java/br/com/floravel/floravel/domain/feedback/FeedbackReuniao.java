@@ -40,7 +40,7 @@ public class FeedbackReuniao {
     @Column(name = "atendeu_expectativa", nullable = false, length = 30)
     private String atendeuExpectativa = "sim";
 
-    @Column(name = "o_que_achou_texto", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "o_que_achou_texto", columnDefinition = "TEXT")
     private String oQueAchouTexto;
 
     @Builder.Default

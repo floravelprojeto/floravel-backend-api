@@ -23,6 +23,11 @@ public class DenunciaResponseDTO {
     private String status;
     private LocalDateTime dataDenuncia;
     private String mensagemAcolhimento;
+    private Integer pesoSeveridade;
+    private Boolean disjuntorSalaAcionado;
+    private String acaoDisjuntor;
+    private Long incidenciaUltimos7Dias;
+    private Long incidenciaUltimos30Dias;
 
     public static DenunciaResponseDTO fromEntity(Denuncia entity) {
         return DenunciaResponseDTO.builder()
@@ -36,6 +41,11 @@ public class DenunciaResponseDTO {
                 .bloquearUsuario(entity.getBloquearUsuario())
                 .status(entity.getStatus())
                 .dataDenuncia(entity.getDataDenuncia())
+                .pesoSeveridade(1)
+                .disjuntorSalaAcionado(false)
+                .acaoDisjuntor("NENHUMA")
+                .incidenciaUltimos7Dias(0L)
+                .incidenciaUltimos30Dias(0L)
                 .mensagemAcolhimento("Sua denúncia foi registrada com total sigilo e acolhimento. Nossa equipe de moderação e psicologia atuará prontamente.")
                 .build();
     }

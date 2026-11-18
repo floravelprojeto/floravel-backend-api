@@ -8,7 +8,14 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "denuncias")
+@Table(
+    name = "denuncias",
+    indexes = {
+        @Index(name = "idx_denuncias_status", columnList = "status"),
+        @Index(name = "idx_denuncia_alvo_data", columnList = "denunciado_usuario_id, data_denuncia"),
+        @Index(name = "idx_denuncia_sala_alvo_data", columnList = "sala_id, denunciado_usuario_id, data_denuncia")
+    }
+)
 @Getter
 @Setter
 @NoArgsConstructor

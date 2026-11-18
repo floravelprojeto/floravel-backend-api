@@ -20,6 +20,7 @@ public class TriagemResponseDTO {
     private String nivelRisco;
     private boolean alertaUrgente;
     private String orientacaoClinica;
+    private ProtocoloCriseDTO protocoloCrise;
     private LocalDateTime dataRealizacao;
     private List<ItemRespostaDTO> respostas;
 
@@ -33,14 +34,17 @@ public class TriagemResponseDTO {
                 .toList()
                 : List.of();
 
+        String nomeMae = entity.getMae().getUsuario() != null ? entity.getMae().getUsuario().getNome() : null;
+
         return TriagemResponseDTO.builder()
                 .id(entity.getId())
                 .maeId(entity.getMae().getId())
-                .nomeMae(entity.getMae().getUsuario() != null ? entity.getMae().getUsuario().getNome() : null)
+                .nomeMae(nomeMae)
                 .pontuacaoTotal(entity.getPontuacaoTotal())
                 .nivelRisco(entity.getNivelRisco())
                 .alertaUrgente(alertaUrgente)
                 .orientacaoClinica(orientacao)
+                .protocoloCrise(ProtocoloCriseDTO.criarPadrao(nomeMae, alertaUrgente))
                 .dataRealizacao(entity.getDataRealizacao())
                 .respostas(itens)
                 .build();
