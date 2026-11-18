@@ -38,7 +38,7 @@ public class FeedbackService {
                 .expectativaPre(dto.getExpectativaPre())
                 .notaSatisfacao(dto.getNotaSatisfacao())
                 .atendeuExpectativa(dto.getAtendeuExpectativa())
-                .oQueAchouTexto(dto.getOQueAchouTexto().trim())
+                .oQueAchouTexto(dto.getOQueAchouTexto() != null ? dto.getOQueAchouTexto().trim() : null)
                 .permitirDivulgacaoAnonima(dto.getPermitirDivulgacaoAnonima() != null ? dto.getPermitirDivulgacaoAnonima() : true)
                 .build();
 
