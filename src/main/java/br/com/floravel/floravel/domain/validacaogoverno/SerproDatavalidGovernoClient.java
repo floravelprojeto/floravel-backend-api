@@ -27,17 +27,15 @@ public class SerproDatavalidGovernoClient implements GovernoIdentidadeClient {
 
     private final String apiUrl;
     private final String bearerToken;
-    private final ObjectMapper objectMapper;
+    private final ObjectMapper objectMapper = new ObjectMapper();
     private final HttpClient httpClient;
 
     public SerproDatavalidGovernoClient(
             @Value("${floravel.governo.serpro.url:https://gateway.apiserpro.serpro.gov.br/datavalid/v4/pf}") String apiUrl,
-            @Value("${floravel.governo.serpro.token:}") String bearerToken,
-            ObjectMapper objectMapper
+            @Value("${floravel.governo.serpro.token:}") String bearerToken
     ) {
         this.apiUrl = apiUrl;
         this.bearerToken = bearerToken;
-        this.objectMapper = objectMapper;
         this.httpClient = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(8))
                 .build();

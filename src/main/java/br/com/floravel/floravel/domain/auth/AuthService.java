@@ -1,10 +1,13 @@
 package br.com.floravel.floravel.domain.auth;
 
 import br.com.floravel.floravel.common.exception.RegraDeNegocioException;
+import br.com.floravel.floravel.common.security.CodigoPublicoUtil;
+import br.com.floravel.floravel.common.security.JwtService;
 import br.com.floravel.floravel.domain.auth.dto.ConfirmarEmailRequestDTO;
 import br.com.floravel.floravel.domain.auth.dto.ConfirmarEmailResponseDTO;
 import br.com.floravel.floravel.domain.auth.dto.LoginRequestDTO;
 import br.com.floravel.floravel.domain.auth.dto.LoginResponseDTO;
+import br.com.floravel.floravel.domain.auth.dto.OAuthGoogleRequestDTO;
 import br.com.floravel.floravel.domain.auth.dto.ReenviarCodigoRequestDTO;
 import br.com.floravel.floravel.domain.auth.exception.CodigoExpiradoException;
 import br.com.floravel.floravel.domain.auth.exception.CodigoInvalidoException;
@@ -12,6 +15,7 @@ import br.com.floravel.floravel.domain.mae.Mae;
 import br.com.floravel.floravel.domain.mae.MaeRepository;
 import br.com.floravel.floravel.domain.psicologo.Psicologo;
 import br.com.floravel.floravel.domain.psicologo.PsicologoRepository;
+import br.com.floravel.floravel.domain.usuario.TipoPerfil;
 import br.com.floravel.floravel.domain.usuario.Usuario;
 import br.com.floravel.floravel.domain.usuario.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +39,8 @@ public class AuthService {
     private final PsicologoRepository psicologoRepository;
     private final PasswordEncoder passwordEncoder;
     private final EmailService emailService;
+    private final GoogleOAuthClient googleOAuthClient;
+    private final JwtService jwtService;
 
     private static final int TEMPO_EXPIRACAO_MINUTOS = 15;
     private final SecureRandom secureRandom = new SecureRandom();
@@ -129,8 +135,7 @@ public class AuthService {
         Usuario usuario = usuarioRepository.findByEmail(emailNormalizado)
                 .orElseThrow(() -> new RegraDeNegocioException("Credenciais inválidas: e-mail ou senha incorretos."));
 
-        boolean senhaValida = passwordEncoder.matches(dto.getSenha(), usuario.getSenha())
-                || dto.getSenha().equals(usuario.getSenha());
+        boolean senhaValida = passwordEncoder.matches(dto.getSenha(), usuario.getSenha());
 
         if (!senhaValida) {
             throw new RegraDeNegocioException("Credenciais inválidas: e-mail ou senha incorretos.");
@@ -142,15 +147,87 @@ public class AuthService {
                         .map(Psicologo::getId)
                         .orElse(usuario.getId()));
 
+        String role = usuario.getTipoPerfil() != null ? usuario.getTipoPerfil().name() : "MAE";
+        String jwt = jwtService.gerarToken(usuario.getId(), perfilId, usuario.getCodigoPublico(), role);
+
         return LoginResponseDTO.builder()
                 .usuarioId(usuario.getId())
                 .perfilId(perfilId)
+                .codigoPublico(usuario.getCodigoPublico())
                 .nome(usuario.getNome())
                 .email(usuario.getEmail())
-                .tipoPerfil(usuario.getTipoPerfil() != null ? usuario.getTipoPerfil().name() : "MAE")
+                .tipoPerfil(role)
                 .emailVerificado(Boolean.TRUE.equals(usuario.getEmailVerificado()))
-                .tokenSessao("flr_sess_" + UUID.randomUUID())
+                .tokenSessao(jwt)
                 .mensagem("Autenticação realizada com sucesso. Bem-vinda à Florável!")
                 .build();
+    }
+
+    @Transactional
+    public LoginResponseDTO autenticarComGoogle(OAuthGoogleRequestDTO dto) {
+        GoogleOAuthClient.GoogleUserInfo googleUser = googleOAuthClient.verificarIdToken(dto.getIdToken());
+        String email = googleUser.getEmail();
+
+        Usuario usuario = usuarioRepository.findByEmail(email).orElseGet(() -> {
+            TipoPerfil perfilDesejado = resolverTipoPerfil(dto.getTipoPerfil());
+            Usuario novo = Usuario.builder()
+                    .nome(googleUser.getNome())
+                    .email(email)
+                    .senha(passwordEncoder.encode("OAUTH2_" + UUID.randomUUID()))
+                    .fotoUrl(googleUser.getFotoUrl())
+                    .tipoPerfil(perfilDesejado)
+                    .emailVerificado(true)
+                    .codigoPublico(CodigoPublicoUtil.gerarCodigoPublico())
+                    .build();
+
+            if (perfilDesejado == TipoPerfil.MAE) {
+                Mae mae = Mae.builder().usuario(novo).build();
+                return maeRepository.save(mae).getUsuario();
+            } else if (perfilDesejado == TipoPerfil.PSICOLOGO) {
+                Psicologo psi = Psicologo.builder()
+                        .usuario(novo)
+                        .crp("PENDENTE-" + novo.getCodigoPublico())
+                        .fotoUrl(googleUser.getFotoUrl())
+                        .especialidade("Psicologia Perinatal")
+                        .build();
+                return psicologoRepository.save(psi).getUsuario();
+            }
+            return usuarioRepository.save(novo);
+        });
+
+        if (usuario.getCodigoPublico() == null || usuario.getCodigoPublico().isBlank()) {
+            usuario.setCodigoPublico(CodigoPublicoUtil.gerarCodigoPublico());
+            usuario = usuarioRepository.save(usuario);
+        }
+        final String fallbackUsuarioId = usuario.getId();
+
+        String perfilId = maeRepository.findByUsuarioEmail(email)
+                .map(Mae::getId)
+                .orElseGet(() -> psicologoRepository.findByUsuarioEmail(email)
+                        .map(Psicologo::getId)
+                        .orElse(fallbackUsuarioId));
+
+        String role = usuario.getTipoPerfil() != null ? usuario.getTipoPerfil().name() : "MAE";
+        String jwt = jwtService.gerarToken(usuario.getId(), perfilId, usuario.getCodigoPublico(), role);
+
+        return LoginResponseDTO.builder()
+                .usuarioId(usuario.getId())
+                .perfilId(perfilId)
+                .codigoPublico(usuario.getCodigoPublico())
+                .nome(usuario.getNome())
+                .email(usuario.getEmail())
+                .tipoPerfil(role)
+                .emailVerificado(true)
+                .tokenSessao(jwt)
+                .mensagem("Login via Google OAuth2 realizado com sucesso!")
+                .build();
+    }
+
+    private TipoPerfil resolverTipoPerfil(String raw) {
+        if (raw == null || raw.isBlank()) return TipoPerfil.MAE;
+        String norm = raw.trim().toUpperCase();
+        if (norm.contains("TERAPEUTA") || norm.contains("PSICOLOG")) return TipoPerfil.PSICOLOGO;
+        if (norm.contains("RH")) return TipoPerfil.RH;
+        return TipoPerfil.MAE;
     }
 }

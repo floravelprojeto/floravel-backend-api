@@ -1,5 +1,7 @@
 package br.com.floravel.floravel.domain.psicologo;
 
+import br.com.floravel.floravel.domain.psicologo.dto.AgendaPsicologoDTO;
+import br.com.floravel.floravel.domain.psicologo.dto.AtualizarPsicologoRequestDTO;
 import br.com.floravel.floravel.domain.psicologo.dto.CadastroPsicologoRequestDTO;
 import br.com.floravel.floravel.domain.psicologo.dto.PsicologoResponseDTO;
 import jakarta.validation.Valid;
@@ -30,5 +32,31 @@ public class PsicologoController {
     @GetMapping("/{id}")
     public ResponseEntity<PsicologoResponseDTO> buscarPorId(@PathVariable String id) {
         return ResponseEntity.ok(psicologoService.buscarPorId(id));
+    }
+
+    @GetMapping("/email/{email}")
+    public ResponseEntity<PsicologoResponseDTO> buscarPorEmail(@PathVariable String email) {
+        return ResponseEntity.ok(psicologoService.buscarPorEmail(email));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<PsicologoResponseDTO> atualizarPerfil(
+            @PathVariable String id,
+            @Valid @RequestBody AtualizarPsicologoRequestDTO dto
+    ) {
+        return ResponseEntity.ok(psicologoService.atualizarPerfil(id, dto));
+    }
+
+    @GetMapping("/{id}/agenda")
+    public ResponseEntity<AgendaPsicologoDTO> buscarAgenda(@PathVariable String id) {
+        return ResponseEntity.ok(psicologoService.buscarAgenda(id));
+    }
+
+    @PutMapping("/{id}/agenda")
+    public ResponseEntity<AgendaPsicologoDTO> atualizarAgenda(
+            @PathVariable String id,
+            @RequestBody AgendaPsicologoDTO dto
+    ) {
+        return ResponseEntity.ok(psicologoService.atualizarAgenda(id, dto));
     }
 }

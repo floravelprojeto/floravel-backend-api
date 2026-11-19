@@ -11,6 +11,7 @@ public class LoginResponseDTO {
 
     private String usuarioId;
     private String perfilId;
+    private String codigoPublico;
     private String nome;
     private String email;
     private String tipoPerfil;

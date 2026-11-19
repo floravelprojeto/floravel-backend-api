@@ -1,5 +1,7 @@
 package br.com.floravel.floravel.domain.usuario;
 
+import br.com.floravel.floravel.common.security.AesGcmAttributeConverter;
+import br.com.floravel.floravel.common.security.CodigoPublicoUtil;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -20,6 +22,9 @@ public class Usuario {
     @Column(length = 36, nullable = false, updatable = false)
     private String id;
 
+    @Column(name = "codigo_publico", unique = true, length = 20)
+    private String codigoPublico;
+
     @Column(nullable = false, length = 150)
     private String nome;
 
@@ -29,7 +34,8 @@ public class Usuario {
     @Column(nullable = false, length = 255)
     private String senha;
 
-    @Column(length = 30)
+    @Convert(converter = AesGcmAttributeConverter.class)
+    @Column(length = 255)
     private String telefone;
 
     @Column(name = "foto_url", length = 500)
@@ -52,4 +58,11 @@ public class Usuario {
     @CreationTimestamp
     @Column(name = "data_criacao", updatable = false)
     private LocalDateTime dataCriacao;
+
+    @PrePersist
+    public void garantirCodigoPublico() {
+        if (this.codigoPublico == null || this.codigoPublico.isBlank()) {
+            this.codigoPublico = CodigoPublicoUtil.gerarCodigoPublico();
+        }
+    }
 }

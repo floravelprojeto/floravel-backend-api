@@ -90,7 +90,25 @@ public class DemoDayDataSeeder implements CommandLineRunner {
                         .usuario(userPsi)
                         .crp("06/142980")
                         .fotoUrl("/img/fotopsicologo/psicologa1.jpg")
-                        .biografia("Especialista em Psicologia Perinatal e Parentalidade · USP")
+                        .especialidade("Psicologia Perinatal & Parentalidade")
+                        .abordagem("Psicanálise & Escuta Perinatal")
+                        .biografia("Psicóloga perinatal dedicada a acolher mães na gestação, puerpério e retorno ao trabalho. Acredito em uma escuta ética, calorosa e livre de julgamentos para fortalecer a saúde emocional materna.")
+                        .graduacoes(java.util.List.of(
+                                "Graduação em Psicologia — Universidade de São Paulo (USP)",
+                                "Especialização em Psicologia Perinatal e da Parentalidade — Instituto Gerar",
+                                "Formação em Acolhimento ao Luto Gestacional e Neonatal — PUC-SP"
+                        ))
+                        .diasDisponiveis(java.util.List.of("Segunda", "Quarta", "Sexta"))
+                        .horariosDisponiveis(java.util.List.of("09:00", "14:30", "16:00", "18:30"))
+                        .duracaoSessaoMinutos(50)
+                        .recorrenciaSemanal(true)
+                        .modalidadeVaga("Fundo Solidário Florável (Gratuito) & Valor Social")
+                        .medalhasConquistadas(java.util.List.of("guardia-puerperio", "escuta-5-estrelas", "facilitadora-rodas", "anjo-fundo-solidario", "sigilo-etico-cfp"))
+                        .patenteDestaque("guardia-puerperio")
+                        .maesAtendidasCount(12)
+                        .estrelasRecebidasCount(58)
+                        .rodasConduzidasCount(18)
+                        .atendimentosSociaisCount(21)
                         .valorConsulta(new BigDecimal("100.00"))
                         .build();
                 Psicologo psiSalva = psicologoRepository.save(psi);
@@ -162,6 +180,14 @@ public class DemoDayDataSeeder implements CommandLineRunner {
                 }
                 log.info("[DemoDayDataSeeder] Empresa B2B e licenças de K-Anonimato inicializadas.");
             }
+
+            // 4. Garantir código público opaco (FLR-XXXXXX) para quaisquer usuários legados já salvos
+            usuarioRepository.findAll().forEach(u -> {
+                if (u.getCodigoPublico() == null || u.getCodigoPublico().isBlank()) {
+                    u.setCodigoPublico(br.com.floravel.floravel.common.security.CodigoPublicoUtil.gerarCodigoPublico());
+                    usuarioRepository.save(u);
+                }
+            });
         } catch (Exception e) {
             log.warn("[DemoDayDataSeeder] Aviso não-bloqueante ao inicializar seed: {}", e.getMessage());
         }

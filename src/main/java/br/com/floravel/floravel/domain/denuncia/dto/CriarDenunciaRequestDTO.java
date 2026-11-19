@@ -16,6 +16,8 @@ public class CriarDenunciaRequestDTO {
 
     private String denunciadoUsuarioId;
 
+    private String denunciadoCodigoPublico;
+
     private String salaId;
 
     @NotBlank(message = "O motivo da denúncia deve ser informado.")

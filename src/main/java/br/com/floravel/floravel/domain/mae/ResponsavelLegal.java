@@ -1,5 +1,6 @@
 package br.com.floravel.floravel.domain.mae;
 
+import br.com.floravel.floravel.common.security.AesGcmAttributeConverter;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -27,16 +28,19 @@ public class ResponsavelLegal {
     @Column(nullable = false, length = 150)
     private String nome;
 
-    @Column(nullable = false, length = 14)
+    @Convert(converter = AesGcmAttributeConverter.class)
+    @Column(nullable = false, length = 255)
     private String cpf;
 
     @Column(nullable = false, length = 50)
     private String parentesco;
 
-    @Column(nullable = false, length = 30)
+    @Convert(converter = AesGcmAttributeConverter.class)
+    @Column(nullable = false, length = 255)
     private String telefone;
 
-    @Column(length = 150)
+    @Convert(converter = AesGcmAttributeConverter.class)
+    @Column(length = 255)
     private String email;
 
     @Builder.Default

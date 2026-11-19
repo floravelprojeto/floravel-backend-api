@@ -7,6 +7,7 @@ import jakarta.validation.constraints.Size;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Getter
 @Setter
@@ -36,6 +37,9 @@ public class CadastroPsicologoRequestDTO {
     private String estado;
     private String fotoUrl;
     private String biografia;
+    private String especialidade;
+    private String abordagem;
+    private List<String> graduacoes;
 
     @DecimalMin(value = "0.00", message = "O valor da consulta não pode ser negativo.")
     private BigDecimal valorConsulta;

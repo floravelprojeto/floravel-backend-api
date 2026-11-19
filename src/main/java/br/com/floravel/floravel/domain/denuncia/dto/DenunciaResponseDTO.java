@@ -14,7 +14,9 @@ public class DenunciaResponseDTO {
 
     private String id;
     private String denuncianteUsuarioId;
+    private String denuncianteCodigoPublico;
     private String denunciadoUsuarioId;
+    private String denunciadoCodigoPublico;
     private String salaId;
     private String motivo;
     private String oQueFez;
@@ -33,7 +35,9 @@ public class DenunciaResponseDTO {
         return DenunciaResponseDTO.builder()
                 .id(entity.getId())
                 .denuncianteUsuarioId(entity.getDenunciante().getId())
+                .denuncianteCodigoPublico(entity.getDenunciante().getCodigoPublico())
                 .denunciadoUsuarioId(entity.getDenunciadoUsuarioId())
+                .denunciadoCodigoPublico(entity.getDenunciadoCodigoPublico())
                 .salaId(entity.getSalaId())
                 .motivo(entity.getMotivo())
                 .oQueFez(entity.getOQueFez())

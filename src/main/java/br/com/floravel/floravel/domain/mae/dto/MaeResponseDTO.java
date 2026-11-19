@@ -17,6 +17,7 @@ public class MaeResponseDTO {
 
     private String id;
     private String usuarioId;
+    private String codigoPublico;
     private String nome;
     private String email;
     private String telefone;
@@ -43,6 +44,7 @@ public class MaeResponseDTO {
         return MaeResponseDTO.builder()
                 .id(mae.getId())
                 .usuarioId(usuario != null ? usuario.getId() : null)
+                .codigoPublico(usuario != null ? usuario.getCodigoPublico() : null)
                 .nome(usuario != null ? usuario.getNome() : null)
                 .email(usuario != null ? usuario.getEmail() : null)
                 .telefone(usuario != null ? usuario.getTelefone() : null)

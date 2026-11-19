@@ -1,6 +1,7 @@
 package br.com.floravel.floravel.domain.denuncia;
 
 import br.com.floravel.floravel.common.exception.RegraDeNegocioException;
+import br.com.floravel.floravel.common.security.CodigoPublicoUtil;
 import br.com.floravel.floravel.domain.denuncia.dto.CriarDenunciaRequestDTO;
 import br.com.floravel.floravel.domain.denuncia.dto.DenunciaResponseDTO;
 import br.com.floravel.floravel.domain.usuario.TipoPerfil;
@@ -33,9 +34,21 @@ public class DenunciaService {
         String motivoNormalizado = dto.getMotivo().trim();
         int pesoSeveridade = calcularPesoSeveridade(motivoNormalizado);
 
+        String codigoPublicoAlvo = CodigoPublicoUtil.normalizar(dto.getDenunciadoCodigoPublico());
+        String denunciadoIdResolvido = (dto.getDenunciadoUsuarioId() != null && !dto.getDenunciadoUsuarioId().isBlank())
+                ? dto.getDenunciadoUsuarioId().trim()
+                : null;
+
+        if (denunciadoIdResolvido == null && codigoPublicoAlvo != null) {
+            denunciadoIdResolvido = usuarioRepository.findByCodigoPublico(codigoPublicoAlvo)
+                    .map(Usuario::getId)
+                    .orElse(null);
+        }
+
         Denuncia denuncia = Denuncia.builder()
                 .denunciante(denunciante)
-                .denunciadoUsuarioId(dto.getDenunciadoUsuarioId())
+                .denunciadoUsuarioId(denunciadoIdResolvido)
+                .denunciadoCodigoPublico(codigoPublicoAlvo)
                 .salaId(dto.getSalaId())
                 .motivo(motivoNormalizado)
                 .oQueFez(dto.getOQueFez().trim())
@@ -53,8 +66,8 @@ public class DenunciaService {
 
         LocalDateTime agora = LocalDateTime.now();
 
-        if (dto.getDenunciadoUsuarioId() != null && !dto.getDenunciadoUsuarioId().isBlank()) {
-            String alvoId = dto.getDenunciadoUsuarioId().trim();
+        if (denunciadoIdResolvido != null && !denunciadoIdResolvido.isBlank()) {
+            String alvoId = denunciadoIdResolvido;
 
             // 1. Velocity Checks (Janelas Deslizantes de 7 e 30 dias)
             incidencia7Dias = denunciaRepository.contarDenunciasContraUsuarioDesde(alvoId, agora.minusDays(7));

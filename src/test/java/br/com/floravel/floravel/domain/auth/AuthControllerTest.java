@@ -48,6 +48,9 @@ class AuthControllerTest {
     @Autowired
     private TokenConfirmacaoEmailRepository tokenRepository;
 
+    @Autowired
+    private org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
+
     @BeforeEach
     void setUp() {
         mockMvc = MockMvcBuilders.standaloneSetup(authController)
@@ -162,12 +165,12 @@ class AuthControllerTest {
     }
 
     @Test
-    @DisplayName("Deve realizar login com sucesso e retornar tokenSessao e perfilId")
+    @DisplayName("Deve realizar login com sucesso e retornar tokenSessao JWT e perfilId")
     void deveRealizarLoginComSucesso() throws Exception {
         Usuario usuario = Usuario.builder()
                 .nome("Mariana Login")
                 .email("mariana.login@email.com")
-                .senha("senhaSegura123")
+                .senha(passwordEncoder.encode("senhaSegura123"))
                 .tipoPerfil(TipoPerfil.MAE)
                 .emailVerificado(true)
                 .build();

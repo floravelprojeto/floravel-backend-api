@@ -1,5 +1,6 @@
 package br.com.floravel.floravel.domain.denuncia;
 
+import br.com.floravel.floravel.common.security.AesGcmAttributeConverter;
 import br.com.floravel.floravel.domain.usuario.Usuario;
 import jakarta.persistence.*;
 import lombok.*;
@@ -35,15 +36,20 @@ public class Denuncia {
     @Column(name = "denunciado_usuario_id", length = 36)
     private String denunciadoUsuarioId;
 
+    @Column(name = "denunciado_codigo_publico", length = 20)
+    private String denunciadoCodigoPublico;
+
     @Column(name = "sala_id", length = 36)
     private String salaId;
 
     @Column(nullable = false, length = 50)
     private String motivo;
 
+    @Convert(converter = AesGcmAttributeConverter.class)
     @Column(name = "o_que_fez", nullable = false, columnDefinition = "TEXT")
     private String oQueFez;
 
+    @Convert(converter = AesGcmAttributeConverter.class)
     @Column(name = "o_que_sentiu", nullable = false, columnDefinition = "TEXT")
     private String oQueSentiu;
 
