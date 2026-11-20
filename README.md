@@ -1,43 +1,66 @@
-# 🌸 Florável — Backend API
+# 🌸 Florável — Backend API (Modular Monolith)
 
-API REST em **Java 21** e **Spring Boot** para a plataforma **Florável**, responsável pelo acolhimento e suporte à saúde mental materna no puerpério.
+API REST em **Java 21** e **Spring Boot** para a plataforma **Florável**, estruturada no padrão **Modular Monolith (Package-by-Feature + Separação Limpa por Camadas)**.
+
+---
+
+## 🏛️ Arquitetura do Projeto (`br.com.floravel.floravel`)
+
+O código é dividido entre **Módulos de Domínio (`modules/`)** independentes e uma **Camada Transversal (`shared/`)**:
+
+```text
+br.com.floravel.floravel
+├── FloravelApplication.java
+│
+├── modules/                         # Módulos de Negócio (Bounded Contexts DDD)
+│   ├── <dominio>/                   # Ex.: agendamento, auth, mae, psicologo, rh, triagem...
+│   │   ├── controller/              # Fronteira HTTP / REST (@RestController)
+│   │   ├── dto/                     # Contratos de entrada e saída (Request / Response DTOs)
+│   │   ├── service/                 # Casos de uso e regras de negócio (@Service)
+│   │   ├── model/                   # Entidades JPA e Enums (@Entity)
+│   │   ├── repository/              # Persistência Spring Data JPA (@Repository)
+│   │   ├── client/                  # Integrações externas (Google OAuth, SERPRO/Gov.br)
+│   │   └── exception/               # Exceções específicas do domínio
+│   │
+│   └── ... (14 domínios isolados)
+│
+└── shared/                          # Infraestrutura e Utilitários Transversais
+    ├── config/                      # Configurações Spring (CORS, WebMVC, Seed, SecurityBeans)
+    ├── web/                         # Endpoints técnicos compartilhados (Health, OpenAPI/Swagger)
+    ├── security/                    # JWT (HS256), AuthInterceptor e Criptografia LGPD (AES-GCM)
+    ├── persistence/                 # Converters JPA reutilizáveis (JsonStringListConverter)
+    ├── util/                        # Utilitários puros (CpfUtil, CodigoPublicoUtil)
+    └── exception/                   # GlobalExceptionHandler (@RestControllerAdvice) e ErrorResponseDTO
+```
+
+### Domínios em `modules/`
+* `agendamento` &bull; `auth` &bull; `denuncia` &bull; `feedback` &bull; `mae` &bull; `onboarding` &bull; `pagamento`
+* `psicologo` &bull; `reuniao` &bull; `rh` &bull; `rodaconversa` &bull; `triagem` &bull; `usuario` &bull; `validacaogoverno`
 
 ---
 
 ## 🛠️ Tecnologias e Dependências
 
-- **Java 21** (LTS)
-- **Spring Boot**
-- **Spring Data JPA** / Hibernate
-- **Spring Web**
-- **Bean Validation** (`jakarta.validation`)
-- **MySQL Connector/J** & **H2 Database** (para desenvolvimento e testes)
-- **Lombok**
-- **Spring Boot DevTools**
+* **Java 21** (LTS) & **Spring Boot 4**
+* **Spring Data JPA** / Hibernate + **MySQL 8** & **H2 Database**
+* **Bean Validation** (`jakarta.validation`)
+* **Segurança & LGPD:** JWT (`HS256`), Criptografia em Repouso (`AES-256-GCM`) e K-Anonimato no módulo `rh`
+* **Lombok** & **JUnit 5 / Mockito**
 
 ---
 
-## 🚀 Como executar o projeto
+## 🚀 Como Executar e Testar
 
 ### Pré-requisitos
-- JDK 21 instalado e configurado na variável `JAVA_HOME`.
-- MySQL Server rodando (ou H2 para ambiente local).
+* JDK 21 configurado (`JAVA_HOME`).
+* MySQL Server ativo (ou variáveis `.env` configuradas conforme `.env.example`).
 
-### Execução via Maven Wrapper:
+### Comandos via Maven Wrapper
 
 ```bash
-# Windows (PowerShell / CMD)
+# Executar a API
 .\mvnw.cmd spring-boot:run
 
-# Linux / Mac
-./mvnw spring-boot:run
+# Compilar e rodar toda a suíte de testes (48 testes)
+.\mvnw.cmd clean test
 ```
-
----
-
-## 📋 Módulos Principais
-
-1. **Rede de Apoio:** Catálogo de psicólogas com especialidade perinatal, luto, triagem, CRP e agendamentos com valor social ou Fundo Florável.
-2. **Flores Solidárias / Gamificação:** Acompanhamento de flores acumuladas, resgate de consultas gratuitas e indicação de mães.
-3. **Diário & Triagem:** Registro emocional da mãe e cálculo da escala de triagem (EPDS).
-4. **Rodas de Conversa:** Gestão de encontros virtuais semanais e inscrições.
