@@ -44,7 +44,8 @@ public class CalculadoraRiscoEdimburgo implements CalculadoraRiscoTriagem {
     }
 
     private String classificarNivelRisco(int pontuacaoTotal, boolean alertaUrgente) {
-        if (alertaUrgente || pontuacaoTotal >= 13) {
+        // EPDS (Cox, Holden & Sagovsky, 1987 / DGS 2005): pontuação >= 12 indica probabilidade de depressão
+        if (alertaUrgente || pontuacaoTotal >= 12) {
             return "ALTO";
         }
         if (pontuacaoTotal >= 10) {
@@ -55,12 +56,12 @@ public class CalculadoraRiscoEdimburgo implements CalculadoraRiscoTriagem {
 
     private String gerarOrientacaoClinica(String nivelRisco, boolean alertaUrgente) {
         if (alertaUrgente) {
-            return "Identificamos sinais de sofrimento agudo. A Florável recomenda acolhimento profissional prioritário com nossas psicólogas parceiras.";
+            return "Identificamos sinais de sofrimento agudo. A Florável recomenda acolhimento profissional prioritário com nossas psicólogas parceiras. (A EPDS complementa, mas não substitui a avaliação clínica.)";
         }
         return switch (nivelRisco) {
-            case "ALTO" -> "Pontuação indicativa de sofrimento emocional significativo. Sugerimos acompanhamento psicológico individual e participação nas rodas de escuta mútua.";
-            case "MODERADO" -> "Sintomas leves a moderados de sobrecarga puerperal. Participar das rodas de conversa semanais pode trazer alívio e acolhimento mútuo.";
-            default -> "Seu bem-estar está equilibrado. Continue reservando momentos de autocuidado e explorando os conteúdos da nossa biblioteca.";
+            case "ALTO" -> "Pontuação igual ou superior a 12 na EPDS, indicando probabilidade de sofrimento depressivo pós-parto. Sugerimos avaliação clínica com psicóloga parceira e participação nas rodas de escuta mútua.";
+            case "MODERADO" -> "Sinais leves a moderados de sobrecarga emocional (10–11 pontos na EPDS). Participar das rodas de conversa semanais e acompanhar sua evolução clínica pode trazer alívio e acolhimento.";
+            default -> "Seu bem-estar está equilibrado neste momento. Continue reservando pausas de autocuidado e lembre-se de que a EPDS complementa, sem substituir, o olhar clínico.";
         };
     }
 }
