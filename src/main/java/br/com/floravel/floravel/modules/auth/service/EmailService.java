@@ -17,6 +17,9 @@ public class EmailService {
     @Autowired(required = false)
     private JavaMailSender mailSender;
 
+    @Autowired(required = false)
+    private AwsLambdaEmailDispatcher lambdaDispatcher;
+
     @Value("${floravel.mail.from:nao-responda@floravel.com.br}")
     private String remetente;
 
@@ -60,7 +63,23 @@ public class EmailService {
     }
 
     private void enviarEmailHtml(String destinatario, String assunto, String html, String tipoEmail, Runnable devFallback) {
-        if (mailSender == null || destinatario == null || destinatario.isBlank()) {
+        if (destinatario == null || destinatario.isBlank()) {
+            devFallback.run();
+            return;
+        }
+
+        // 1. Tentar envio assíncrono via AWS Lambda se estiver habilitada e configurada
+        if (lambdaDispatcher != null && lambdaDispatcher.isConfigured()) {
+            boolean despachado = lambdaDispatcher.dispararEmailViaLambda(tipoEmail, destinatario, "", "", assunto, html);
+            if (despachado) {
+                log.info("[AWS LAMBDA] {} despachado para função serverless com sucesso.", tipoEmail);
+                return;
+            }
+            log.info("[AWS LAMBDA] Fallback para envio SMTP tradicional.");
+        }
+
+        // 2. Envio via SMTP tradicional (JavaMailSender)
+        if (mailSender == null) {
             devFallback.run();
             return;
         }
