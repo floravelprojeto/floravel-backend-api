@@ -11,6 +11,7 @@ import br.com.floravel.floravel.modules.mae.dto.AtualizacaoMaeRequestDTO;
 import br.com.floravel.floravel.modules.mae.dto.CadastroMaeRequestDTO;
 import br.com.floravel.floravel.modules.mae.dto.MaeResponseDTO;
 import br.com.floravel.floravel.modules.mae.dto.SinalizacaoMenorRequestDTO;
+import br.com.floravel.floravel.modules.mae.exception.CpfJaCadastradoException;
 import br.com.floravel.floravel.modules.mae.exception.EmailJaCadastradoException;
 import br.com.floravel.floravel.modules.mae.exception.MaeNaoEncontradaException;
 import br.com.floravel.floravel.modules.usuario.model.TipoPerfil;
@@ -21,6 +22,7 @@ import br.com.floravel.floravel.modules.validacaogoverno.service.ValidacaoGovern
 import br.com.floravel.floravel.modules.validacaogoverno.dto.GovernoValidacaoRequestDTO;
 import br.com.floravel.floravel.modules.validacaogoverno.dto.GovernoValidacaoResponseDTO;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -44,6 +46,9 @@ public class MaeService {
     private final ResponsavelLegalRepository responsavelLegalRepository;
     private final ValidacaoGovernoService validacaoGovernoService;
 
+    @Value("${floravel.security.encryption-key:}")
+    private String encryptionKey;
+
     @Transactional
     public MaeResponseDTO cadastrarMae(CadastroMaeRequestDTO dto) {
         String emailNormalizado = dto.getEmail().trim().toLowerCase();
@@ -55,10 +60,15 @@ public class MaeService {
 
         LocalDate dataNascimentoEfetiva = dto.getDataNascimento();
         String cpfMascarado = null;
+        String cpfHash = null;
         boolean identidadeVerificadaGov = false;
 
         // Integração com Validação Governamental (Receita Federal / Serpro / Gov.br) quando CPF é informado
         if (dto.getCpf() != null && !dto.getCpf().isBlank()) {
+            cpfHash = CpfUtil.gerarHashUnico(dto.getCpf(), encryptionKey);
+            if (cpfHash != null && maeRepository.existsByCpfHash(cpfHash)) {
+                throw new CpfJaCadastradoException();
+            }
             GovernoValidacaoResponseDTO govResp = validacaoGovernoService.validarIdentidade(
                     GovernoValidacaoRequestDTO.builder()
                             .cpf(dto.getCpf())
@@ -113,6 +123,7 @@ public class MaeService {
                 .usuario(usuario)
                 .dataNascimento(dataNascimentoEfetiva)
                 .cpfMascarado(cpfMascarado)
+                .cpfHash(cpfHash)
                 .identidadeVerificadaGov(identidadeVerificadaGov)
                 .menorIdadeSinalizadaClinico(false)
                 .statusSalvaguarda(statusSalvaguarda)

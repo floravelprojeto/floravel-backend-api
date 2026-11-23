@@ -15,4 +15,6 @@ public interface MaeRepository extends JpaRepository<Mae, String> {
     Optional<Mae> findByUsuarioId(String usuarioId);
 
     boolean existsByUsuarioEmail(String email);
+
+    boolean existsByCpfHash(String cpfHash);
 }

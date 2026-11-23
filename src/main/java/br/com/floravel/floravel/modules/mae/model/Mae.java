@@ -30,6 +30,9 @@ public class Mae {
     @Column(name = "cpf_mascarado", length = 14)
     private String cpfMascarado;
 
+    @Column(name = "cpf_hash", unique = true, length = 64)
+    private String cpfHash;
+
     @Builder.Default
     @Column(name = "identidade_verificada_gov", nullable = false)
     private Boolean identidadeVerificadaGov = false;

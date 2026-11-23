@@ -2,6 +2,7 @@ package br.com.floravel.floravel.shared.exception;
 
 import br.com.floravel.floravel.modules.auth.exception.CodigoExpiradoException;
 import br.com.floravel.floravel.modules.auth.exception.CodigoInvalidoException;
+import br.com.floravel.floravel.modules.mae.exception.CpfJaCadastradoException;
 import br.com.floravel.floravel.modules.mae.exception.EmailJaCadastradoException;
 import br.com.floravel.floravel.modules.mae.exception.MaeNaoEncontradaException;
 import br.com.floravel.floravel.modules.onboarding.exception.OnboardingNaoEncontradoException;
@@ -57,7 +58,7 @@ public class GlobalExceptionHandler {
     }
 
     // 2. CONFLITOS DE NEGÓCIO E DUPLICIDADE (409)
-    @ExceptionHandler({EmailJaCadastradoException.class, MaeJaInscritaException.class})
+    @ExceptionHandler({EmailJaCadastradoException.class, CpfJaCadastradoException.class, MaeJaInscritaException.class})
     public ResponseEntity<ErrorResponseDTO> handleConflito(RuntimeException ex, HttpServletRequest request) {
         return buildErrorResponse(HttpStatus.CONFLICT, "Conflito", ex.getMessage(), request);
     }

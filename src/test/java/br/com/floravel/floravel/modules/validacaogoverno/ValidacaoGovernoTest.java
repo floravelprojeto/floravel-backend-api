@@ -84,7 +84,12 @@ class ValidacaoGovernoTest {
         assertTrue(CpfUtil.isValido(SimuladoGovernoIdentidadeClient.CPF_DEMO_MASCULINO));
         assertFalse(CpfUtil.isValido("11111111111"));
         assertFalse(CpfUtil.isValido("12345678900"));
-        assertEquals("***.533.447-**", CpfUtil.mascararLgpd("390.533.447-05"));
+        assertEquals("***.***.***-05", CpfUtil.mascararLgpd("390.533.447-05"));
+        String hash1 = CpfUtil.gerarHashUnico("390.533.447-05", "chave-teste");
+        String hash2 = CpfUtil.gerarHashUnico("39053344705", "chave-teste");
+        assertNotNull(hash1);
+        assertEquals(64, hash1.length());
+        assertEquals(hash1, hash2);
     }
 
     @Test
@@ -176,8 +181,23 @@ class ValidacaoGovernoTest {
                         .content(objectMapper.writeValueAsString(cadAdulta)))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.identidadeVerificadaGov").value(true))
-                .andExpect(jsonPath("$.cpfMascarado").value("***.533.447-**"))
+                .andExpect(jsonPath("$.cpfMascarado").value("***.***.***-05"))
                 .andReturn();
+
+        // Garante que o mesmo CPF não pode ser cadastrado novamente com outro e-mail (409 Conflict)
+        CadastroMaeRequestDTO cadDuplicado = CadastroMaeRequestDTO.builder()
+                .nome("Outra Mãe")
+                .email("outra.mae@teste.com")
+                .senha("SenhaSegura123!")
+                .cpf(SimuladoGovernoIdentidadeClient.CPF_DEMO_ADULTA)
+                .dataNascimento(LocalDate.of(1996, 5, 20))
+                .build();
+
+        mockMvc.perform(post("/api/maes")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(cadDuplicado)))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value("Este CPF já está cadastrado na plataforma Florável."));
 
         JsonNode created = objectMapper.readTree(result.getResponse().getContentAsString());
         String maeId = created.get("id").asText();
