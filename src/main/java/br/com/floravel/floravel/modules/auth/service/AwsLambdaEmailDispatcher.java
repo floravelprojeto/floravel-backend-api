@@ -1,11 +1,10 @@
 package br.com.floravel.floravel.modules.auth.service;
 
+import br.com.floravel.floravel.shared.aws.AwsCredenciaisResolver;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
-import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.core.SdkBytes;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.lambda.LambdaClient;
@@ -39,10 +38,18 @@ public class AwsLambdaEmailDispatcher {
     @Value("${floravel.lambda.secret-key:}")
     private String secretKey;
 
+    @Value("${floravel.lambda.session-token:}")
+    private String sessionToken;
+
     private final ObjectMapper objectMapper = new ObjectMapper();
 
+    /**
+     * Habilitada por FLORAVEL_LAMBDA_EMAIL_ENABLED. Sem chaves fixas, as credenciais vêm da
+     * cadeia padrão do SDK (ex.: LabInstanceProfile da EC2). Se a invocação falhar, o
+     * EmailService cai para o SMTP.
+     */
     public boolean isConfigured() {
-        return enabled && accessKey != null && !accessKey.isBlank() && secretKey != null && !secretKey.isBlank();
+        return enabled;
     }
 
     /**
@@ -67,9 +74,7 @@ public class AwsLambdaEmailDispatcher {
 
             try (LambdaClient lambdaClient = LambdaClient.builder()
                     .region(Region.of(region))
-                    .credentialsProvider(StaticCredentialsProvider.create(
-                            AwsBasicCredentials.create(accessKey, secretKey)
-                    ))
+                    .credentialsProvider(AwsCredenciaisResolver.resolver(accessKey, secretKey, sessionToken))
                     .build()) {
 
                 InvokeRequest request = InvokeRequest.builder()

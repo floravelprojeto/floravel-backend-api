@@ -2,11 +2,10 @@ package br.com.floravel.floravel.modules.storage.service;
 
 import br.com.floravel.floravel.modules.storage.dto.PresignedUrlRequestDTO;
 import br.com.floravel.floravel.modules.storage.dto.PresignedUrlResponseDTO;
+import br.com.floravel.floravel.shared.aws.AwsCredenciaisResolver;
 import br.com.floravel.floravel.shared.exception.RegraDeNegocioException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
-import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Configuration;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
@@ -49,6 +48,9 @@ public class StorageService {
     @Value("${floravel.storage.secret-key:}")
     private String secretKey;
 
+    @Value("${floravel.storage.session-token:}")
+    private String sessionToken;
+
     @Value("${floravel.storage.path-style-access:true}")
     private boolean pathStyleAccess;
 
@@ -72,7 +74,9 @@ public class StorageService {
             throw new RegraDeNegocioException("Tamanho de arquivo inválido. O limite é 5 MB.");
         }
 
-        if (isBlank(accessKey) || isBlank(secretKey)) {
+        // R2/endpoint customizado não tem perfil de instância: exige chaves fixas.
+        // Na AWS sem chaves, usa a cadeia padrão do SDK (ex.: LabInstanceProfile da EC2).
+        if (!isBlank(endpoint) && !AwsCredenciaisResolver.usaChavesFixas(accessKey, secretKey)) {
             throw new IllegalStateException("Serviço de armazenamento S3/R2 não configurado (chaves ausentes).");
         }
 
@@ -111,8 +115,7 @@ public class StorageService {
     protected S3Presigner criarPresigner() {
         S3Presigner.Builder builder = S3Presigner.builder()
                 .region(Region.of(isBlank(region) ? "us-east-1" : region.trim()))
-                .credentialsProvider(StaticCredentialsProvider.create(
-                        AwsBasicCredentials.create(accessKey.trim(), secretKey.trim())))
+                .credentialsProvider(AwsCredenciaisResolver.resolver(accessKey, secretKey, sessionToken))
                 .serviceConfiguration(S3Configuration.builder()
                         .pathStyleAccessEnabled(pathStyleAccess)
                         .build());
