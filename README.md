@@ -150,11 +150,11 @@ O schema relacional foi modelado com **JPA / Hibernate** (`Spring Data JPA`) uti
 erDiagram
     usuarios ||--o| maes : "perfil mãe"
     usuarios ||--o| psicologos : "perfil CRP"
-    empresas ||--o{ usuarios : "gestor RH"
+    empresas ||--o{ usuarios : "gestor RH (opcional)"
     empresas ||--o{ licencas_colaboradoras : "emite"
-    maes ||--o{ licencas_colaboradoras : "ativa (portabilidade)"
+    maes |o--o{ licencas_colaboradoras : "ativa se B2B (0..N)"
     empresas ||--o{ cartas_rh : "recebe"
-    maes ||--o{ cartas_rh : "envia"
+    maes |o--o{ cartas_rh : "envia se B2B (0..N)"
     maes ||--o{ resgates_flores : "troca saldo"
     maes ||--o{ respostas_edimburgo : "triagem EPDS"
     maes ||--o{ onboarding_mae : "preferências"
@@ -163,6 +163,8 @@ erDiagram
     psicologos ||--o{ agendamentos : "atende"
     agendamentos ||--o| salas_reuniao : "gera sala"
 ```
+
+> **Cadastro B2C independente & Firewall LGPD:** Uma mãe pode se cadastrar e usar toda a plataforma **sem vínculo com nenhuma empresa** (a relação com `licencas_colaboradoras` e `cartas_rh` é `0..N`, totalmente opcional). Além disso, **empresas não têm acesso às mães nem a dados clínicos individuais** — o RH visualiza apenas licenças emitidas e indicadores agregados com K-Anonimato ($K \ge 5$).
 
 ### Principais Tabelas do Domínio
 * **Identidade & Segurança:** `usuarios`, `tokens_confirmacao_email`, `tokens_recuperacao_senha`
