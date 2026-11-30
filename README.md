@@ -44,23 +44,25 @@ Devolver voz, cuidado e pertencimento à mãe por meio de uma infraestrutura seg
 
 ---
 
-## 🛠️ Stack Tecnológica do Back-end
+## 🛠️ Stack Tecnológica
 
-<p>
-  <img src="https://img.shields.io/badge/Java_21_LTS-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21" />
-  <img src="https://img.shields.io/badge/Spring_Boot_4.1.2-6DB33F?style=flat-square&logo=spring-boot&logoColor=white" alt="Spring Boot 4.1.2" />
-  <img src="https://img.shields.io/badge/Spring_Data_JPA-6DB33F?style=flat-square&logo=spring&logoColor=white" alt="Spring Data JPA" />
-  <img src="https://img.shields.io/badge/Spring_Security_Crypto-6DB33F?style=flat-square&logo=springsecurity&logoColor=white" alt="BCrypt" />
-  <img src="https://img.shields.io/badge/MySQL_8.0-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL 8.0" />
-  <img src="https://img.shields.io/badge/H2_In--Memory_(Testes)-004880?style=flat-square&logo=databricks&logoColor=white" alt="H2" />
-  <img src="https://img.shields.io/badge/JWT_HS256-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT HS256" />
-  <img src="https://img.shields.io/badge/JUnit_5_%2B_MockMvc-25A162?style=flat-square&logo=junit5&logoColor=white" alt="JUnit 5" />
-  <img src="https://img.shields.io/badge/AWS_EC2_Ubuntu-FF9900?style=flat-square&logo=amazonec2&logoColor=white" alt="AWS EC2" />
-  <img src="https://img.shields.io/badge/AWS_S3-569A31?style=flat-square&logo=amazons3&logoColor=white" alt="AWS S3" />
-  <img src="https://img.shields.io/badge/AWS_Lambda_(Python_%2F_Node)-FF9900?style=flat-square&logo=awslambda&logoColor=white" alt="AWS Lambda" />
-  <img src="https://img.shields.io/badge/Brevo_SMTP_Relay-0B996E?style=flat-square&logo=brevo&logoColor=white" alt="Brevo SMTP" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-</p>
+**Back-end (API & Domínio)**  
+<img src="https://img.shields.io/badge/Java_21_LTS-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21" /> <img src="https://img.shields.io/badge/Spring_Boot_4.1.2-6DB33F?style=flat-square&logo=spring-boot&logoColor=white" alt="Spring Boot 4.1.2" /> <img src="https://img.shields.io/badge/Spring_WebMVC-6DB33F?style=flat-square&logo=spring&logoColor=white" alt="Spring WebMVC" /> <img src="https://img.shields.io/badge/Spring_Data_JPA-6DB33F?style=flat-square&logo=spring&logoColor=white" alt="Spring Data JPA" /> <img src="https://img.shields.io/badge/Bean_Validation-6DB33F?style=flat-square&logo=spring&logoColor=white" alt="Bean Validation" /> <img src="https://img.shields.io/badge/Brevo_SMTP_Relay-0B996E?style=flat-square&logo=brevo&logoColor=white" alt="Brevo SMTP" />
+
+**Segurança & Autenticação**  
+<img src="https://img.shields.io/badge/Spring_Security_Crypto_(BCrypt)-6DB33F?style=flat-square&logo=springsecurity&logoColor=white" alt="BCrypt" /> <img src="https://img.shields.io/badge/JWT_HS256-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT HS256" /> <img src="https://img.shields.io/badge/AES--256--GCM-1F3A27?style=flat-square&logo=letsencrypt&logoColor=white" alt="AES-256-GCM" /> <img src="https://img.shields.io/badge/Google_OAuth_2.0-4285F4?style=flat-square&logo=google&logoColor=white" alt="Google OAuth" />
+
+**Banco de Dados**  
+<img src="https://img.shields.io/badge/MySQL_8.0_(Produção)-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL 8.0" /> <img src="https://img.shields.io/badge/H2_In--Memory_(Testes)-004880?style=flat-square&logo=databricks&logoColor=white" alt="H2" />
+
+**Cloud & Serverless (AWS)**  
+<img src="https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square&logo=amazonec2&logoColor=white" alt="AWS EC2" /> <img src="https://img.shields.io/badge/AWS_S3-569A31?style=flat-square&logo=amazons3&logoColor=white" alt="AWS S3" /> <img src="https://img.shields.io/badge/AWS_Lambda_(Python_%2F_Node)-FF9900?style=flat-square&logo=awslambda&logoColor=white" alt="AWS Lambda" /> <img src="https://img.shields.io/badge/CloudWatch-FF4F8B?style=flat-square&logo=amazoncloudwatch&logoColor=white" alt="CloudWatch" />
+
+**DevOps, Infraestrutura & CI/CD**  
+<img src="https://img.shields.io/badge/Ubuntu_Linux-E95420?style=flat-square&logo=ubuntu&logoColor=white" alt="Ubuntu" /> <img src="https://img.shields.io/badge/systemd-222222?style=flat-square&logo=linux&logoColor=white" alt="systemd" /> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" /> <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" /> <img src="https://img.shields.io/badge/Maven_Wrapper-C71A36?style=flat-square&logo=apachemaven&logoColor=white" alt="Maven" />
+
+**Versionamento & Qualidade**  
+<img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" /> <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" /> <img src="https://img.shields.io/badge/Pre--Commit_Anti--Segredos-B91C1C?style=flat-square&logo=git&logoColor=white" alt="Pre-Commit" /> <img src="https://img.shields.io/badge/JUnit_5_%2B_MockMvc-25A162?style=flat-square&logo=junit5&logoColor=white" alt="JUnit 5" />
 
 ---
 
