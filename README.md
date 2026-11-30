@@ -273,8 +273,8 @@ Floravel/
     </td>
     <td align="center" width="200">
       <img src="./docs/equipe/gustavo.jpg" width="115" height="115" alt="Gustavo Kazuhiro" /><br />
-      <strong>Gustavo Kazuhiro & Marketing</strong><br />
-      <sub>Desenvolvedor</sub><br />
+      <strong>Gustavo Kazuhiro</strong><br />
+      <sub>Desenvolvedor & Marketing</sub><br />
       <a href="https://www.linkedin.com/in/gustavoaragaki">LinkedIn</a>
     </td>
     <td align="center" width="200">
@@ -285,8 +285,8 @@ Floravel/
     </td>
     <td align="center" width="200">
       <img src="./docs/equipe/gabriel.jpg" width="115" height="115" alt="Gabriel" /><br />
-      <strong>Gabriel & Vendas</strong><br />
-      <sub>Desenvolvedor</sub><br />
+      <strong>Gabriel Azevedo</strong><br />
+      <sub>Desenvolvedor & Vendas</sub><br />
       <a href="https://www.linkedin.com/in/gabrielazevedo02/">LinkedIn</a>
     </td>
   </tr>
