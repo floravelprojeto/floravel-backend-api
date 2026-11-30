@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Daniellramos09/Froravel-Front/main/apps/landing/public/img/fotoheader/logo.png" alt="Logo Florável" height="68" />
+  <img src="https://raw.githubusercontent.com/floravelprojeto/Froravel-Front/main/apps/landing/public/img/fotoheader/logo.png" alt="Logo Florável" height="68" />
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Daniellramos09/Froravel-Front/main/docs/logo-proa.png" alt="Logo Instituto PROA" height="68" />
+  <img src="https://raw.githubusercontent.com/floravelprojeto/Froravel-Front/main/docs/logo-proa.png" alt="Logo Instituto PROA" height="68" />
 </p>
 
 # 🌸 Florável API — Back-end, Arquitetura & Engenharia de Software
@@ -15,10 +15,10 @@
 
 | Portal / Recurso | Domínio Oficial | Repositório / Ambiente |
 | :--- | :--- | :--- |
-| 🌸 **Landing Page & Auth** | [www.floravel.com.br](https://www.floravel.com.br) | [Froravel-Front (`apps/landing`)](https://github.com/Daniellramos09/Froravel-Front) |
-| 🤱 **Espaço da Mãe (PWA)** | [mae.floravel.com.br](https://mae.floravel.com.br) | [Froravel-Front (`apps/mae`)](https://github.com/Daniellramos09/Froravel-Front) |
-| 🩺 **Portal do Terapeuta (CRP)** | [psicologo.floravel.com.br](https://psicologo.floravel.com.br) | [Froravel-Front (`apps/psicologo`)](https://github.com/Daniellramos09/Froravel-Front) |
-| 🏢 **Dashboard RH (B2B ESG)** | [rh.floravel.com.br](https://rh.floravel.com.br) | [Froravel-Front (`apps/rh`)](https://github.com/Daniellramos09/Froravel-Front) |
+| 🌸 **Landing Page & Auth** | [www.floravel.com.br](https://www.floravel.com.br) | [Froravel-Front (`apps/landing`)](https://github.com/floravelprojeto/Froravel-Front) |
+| 🤱 **Espaço da Mãe (PWA)** | [mae.floravel.com.br](https://mae.floravel.com.br) | [Froravel-Front (`apps/mae`)](https://github.com/floravelprojeto/Froravel-Front) |
+| 🩺 **Portal do Terapeuta (CRP)** | [psicologo.floravel.com.br](https://psicologo.floravel.com.br) | [Froravel-Front (`apps/psicologo`)](https://github.com/floravelprojeto/Froravel-Front) |
+| 🏢 **Dashboard RH (B2B ESG)** | [rh.floravel.com.br](https://rh.floravel.com.br) | [Froravel-Front (`apps/rh`)](https://github.com/floravelprojeto/Froravel-Front) |
 | ⚙️ **API REST (Produção)** | Hospedada na **AWS EC2** *(via Proxy HTTPS Vercel)* | Ubuntu + `systemd` |
 | 📚 **Swagger / OpenAPI** | `/swagger-ui.html` · `/v3/api-docs` | Documentação interativa da API |
 | 🔗 **Canais Oficiais** | [Linktree](https://linktr.ee/floraveloficial) · [Instagram](https://www.instagram.com/floravel_oficial/) · [LinkedIn](https://www.linkedin.com/company/flor%C3%A1vel/) | Comunidade & Dossiê |
