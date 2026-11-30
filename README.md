@@ -269,7 +269,3 @@ Floravel/
     </td>
   </tr>
 </table>
-
----
-
-> *Levaremos o aprendizado, os laços construídos e o orgulho de ter vivido essa jornada no **Instituto PROA** para toda a vida.* 🌸💚
