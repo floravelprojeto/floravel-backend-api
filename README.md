@@ -11,40 +11,40 @@
 
 ---
 
-## 🌐 Ecossistema & Portais em Produção
+##  Ecossistema & Portais em Produção
 
 | Portal / Recurso | Domínio Oficial | Repositório / Ambiente |
 | :--- | :--- | :--- |
-| 🌸 **Landing Page & Auth** | [www.floravel.com.br](https://www.floravel.com.br) | [Froravel-Front (`apps/landing`)](https://github.com/floravelprojeto/Froravel-Front) |
-| 🤱 **Espaço da Mãe (PWA)** | [mae.floravel.com.br](https://mae.floravel.com.br) | [Froravel-Front (`apps/mae`)](https://github.com/floravelprojeto/Froravel-Front) |
-| 🩺 **Portal do Terapeuta (CRP)** | [psicologo.floravel.com.br](https://psicologo.floravel.com.br) | [Froravel-Front (`apps/psicologo`)](https://github.com/floravelprojeto/Froravel-Front) |
-| 🏢 **Dashboard RH (B2B ESG)** | [rh.floravel.com.br](https://rh.floravel.com.br) | [Froravel-Front (`apps/rh`)](https://github.com/floravelprojeto/Froravel-Front) |
-| ⚙️ **API REST (Produção)** | Hospedada na **AWS EC2** *(via Proxy HTTPS Vercel)* | Ubuntu + `systemd` |
-| 📚 **Swagger / OpenAPI** | `/swagger-ui.html` · `/v3/api-docs` | Documentação interativa da API |
-| 🔗 **Canais Oficiais** | [Linktree](https://linktr.ee/floraveloficial) · [Instagram](https://www.instagram.com/floravel_oficial/) · [LinkedIn](https://www.linkedin.com/company/flor%C3%A1vel/) | Comunidade & Dossiê |
+|  **Landing Page & Auth** | [www.floravel.com.br](https://www.floravel.com.br) | [Froravel-Front (`apps/landing`)](https://github.com/floravelprojeto/Froravel-Front) |
+|  **Espaço da Mãe (PWA)** | [mae.floravel.com.br](https://mae.floravel.com.br) | [Froravel-Front (`apps/mae`)](https://github.com/floravelprojeto/Froravel-Front) |
+|  **Portal do Terapeuta (CRP)** | [psicologo.floravel.com.br](https://psicologo.floravel.com.br) | [Froravel-Front (`apps/psicologo`)](https://github.com/floravelprojeto/Froravel-Front) |
+|  **Dashboard RH (B2B ESG)** | [rh.floravel.com.br](https://rh.floravel.com.br) | [Froravel-Front (`apps/rh`)](https://github.com/floravelprojeto/Froravel-Front) |
+|  **API REST (Produção)** | Hospedada na **AWS EC2** *(via Proxy HTTPS Vercel)* | Ubuntu + `systemd` |
+|  **Swagger / OpenAPI** | `/swagger-ui.html` · `/v3/api-docs` | Documentação interativa da API |
+|  **Canais Oficiais** | [Linktree](https://linktr.ee/floraveloficial) · [Instagram](https://www.instagram.com/floravel_oficial/) · [LinkedIn](https://www.linkedin.com/company/flor%C3%A1vel/) | Comunidade & Dossiê |
 
 ---
 
-## 💔 O Problema, Objetivo & Os 3 Pilares
+##  O Problema, Objetivo & Os 3 Pilares
 
 Na gestação e no puerpério, **todos olham para o bebê, mas quase ninguém olha para a mãe**. Por trás dos sorrisos esperados pela sociedade, milhares de mulheres enfrentam solidão, culpa, exaustão e depressão pós-parto em silêncio — muitas vezes sem rede de apoio e sem condições financeiras para buscar terapia.
 
 Em uma das entrevistas com nossa persona, ouvimos um relato que resume essa invisibilidade: **ela procurou o hospital diversas vezes passando mal, mas em todas ouvia a mesma resposta automática de que “era apenas da gravidez”. Somente na terceira ida descobriu que estava com COVID-19.**
 
 Para validar essa dor em campo no **Instituto PROA**:
-* **👩🏾🍼 150 respostas de mães:** ouvimos e pesquisamos com mães reais sobre falta de escuta, medo de julgamento e dificuldade de acesso a cuidado psicológico.
-* **🧠 Entrevistas com psicólogos(as):** validamos o rigor ético do **CFP** (Resoluções nº 010/2005 e 011/2018), a triagem clínica pela **Escala de Edimburgo (EPDS)** e o sigilo absoluto de prontuário.
+* ** 150 respostas de mães:** ouvimos e pesquisamos com mães reais sobre falta de escuta, medo de julgamento e dificuldade de acesso a cuidado psicológico.
+* ** Entrevistas com psicólogos(as):** validamos o rigor ético do **CFP** (Resoluções nº 010/2005 e 011/2018), a triagem clínica pela **Escala de Edimburgo (EPDS)** e o sigilo absoluto de prontuário.
 
-### 🎯 Objetivo & 3 Pilares
+###  Objetivo & 3 Pilares
 Devolver voz, cuidado e pertencimento à mãe por meio de uma infraestrutura segura que conecta mães a psicólogas verificadas pelo CRP e viabiliza impacto social via **Florável Corporate (B2B/ESG)**:
 
-* **🌸 Acolher:** Espaço seguro de escuta, conteúdos curados, canal de denúncias e cartas corporativas para o RH.
-* **🌿 Perceber:** Diário emocional, acompanhamento longitudinal e triagem **EPDS** determinística com rota imediata para **CVV 188 / SAMU 192** em risco elevado.
-* **🤝 Conectar:** Rodas de conversa temáticas (com chat em tempo real), comunidade solidária, **Clube de Flores** e conexão direta com psicólogas com CRP ativo.
+* ** Acolher:** Espaço seguro de escuta, conteúdos curados, canal de denúncias e cartas corporativas para o RH.
+* ** Perceber:** Diário emocional, acompanhamento longitudinal e triagem **EPDS** determinística com rota imediata para **CVV 188 / SAMU 192** em risco elevado.
+* ** Conectar:** Rodas de conversa temáticas (com chat em tempo real), comunidade solidária, **Clube de Flores** e conexão direta com psicólogas com CRP ativo.
 
 ---
 
-## 🛠️ Stack Tecnológica
+##  Stack Tecnológica
 
 **Back-end (API & Domínio)**  
 <img src="https://img.shields.io/badge/Java_21_LTS-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21" /> <img src="https://img.shields.io/badge/Spring_Boot_4.1.2-6DB33F?style=flat-square&logo=spring-boot&logoColor=white" alt="Spring Boot 4.1.2" /> <img src="https://img.shields.io/badge/Spring_WebMVC-6DB33F?style=flat-square&logo=spring&logoColor=white" alt="Spring WebMVC" /> <img src="https://img.shields.io/badge/Spring_Data_JPA-6DB33F?style=flat-square&logo=spring&logoColor=white" alt="Spring Data JPA" /> <img src="https://img.shields.io/badge/Bean_Validation-6DB33F?style=flat-square&logo=spring&logoColor=white" alt="Bean Validation" /> <img src="https://img.shields.io/badge/Brevo_SMTP_Relay-0B996E?style=flat-square&logo=brevo&logoColor=white" alt="Brevo SMTP" />
@@ -66,7 +66,7 @@ Devolver voz, cuidado e pertencimento à mãe por meio de uma infraestrutura seg
 
 ---
 
-## 🏛️ Arquitetura & System Design
+##  Arquitetura & System Design
 
 O back-end foi projetado como um **Monólito Modular Orientado a Domínios (*Domain-Modular Monolith*)** — escolha intencional de System Design para garantir baixa latência transacional, deploy único previsível em EC2, isolamento claro entre contextos delimitados (*Bounded Contexts*) e facilidade de extração futura para microsserviços caso algum módulo (ex.: `triagem` ou `reuniao`) escale de forma independente.
 
@@ -122,7 +122,7 @@ flowchart TB
 
 ---
 
-## 🧠 Engenharia de Software & Aplicação de IA
+##  Engenharia de Software & Aplicação de IA
 
 ### Práticas de Engenharia de Software
 * **Arquitetura Modular por Domínio (`modules/*`):** 15 módulos isolados com separação explícita entre `controller`, `service`, `repository`, `model` e `dto`, além de utilitários transversais em `shared/` (`aws`, `config`, `exception`, `persistence`, `security`, `util`, `web`).
@@ -132,7 +132,7 @@ flowchart TB
   * **87 testes automatizados** (`JUnit 5` + `Spring MockMvc` + `H2`) cobrindo autenticação, anti-IDOR, validação governamental, K-anonimato, agendamentos, triagem e fluxo corporativo.
   * **CI via GitHub Actions** (`.github/workflows/ci.yml`) + **Hook `pre-commit` anti-segredos** (`.githooks/pre-commit`) bloqueando chaves AWS, Brevo, Google e JWT antes do commit.
 
-### 🤖 Aplicação de Inteligência Artificial & Ética Clínica
+###  Aplicação de Inteligência Artificial & Ética Clínica
 Na Florável, a IA foi aplicada com **fronteira ética rigorosa**:
 1. **Zero "Robô Terapeuta" em Produção (Decisão Clínica & CFP):**
    * Por exigência ética validada com psicólogas e alinhada ao CFP, **nenhum chatbot generativo realiza atendimento psicológico ou diagnóstico**.
@@ -142,7 +142,7 @@ Na Florável, a IA foi aplicada com **fronteira ética rigorosa**:
 
 ---
 
-## 🗄️ Como foi Construído o Banco de Dados
+##  Como foi Construído o Banco de Dados
 
 O schema relacional foi modelado com **JPA / Hibernate** (`Spring Data JPA`) utilizando chaves primárias **UUID v4 (`CHAR/VARCHAR(36)`)** para evitar enumeração sequencial de IDs na URL, **índices compostos** nas rotas de maior cardinalidade e suporte dual: **MySQL 8.0** em produção (AWS EC2) e **H2 em memória** para execução rápida e isolada dos 87 testes automatizados.
 
@@ -174,7 +174,7 @@ erDiagram
 
 ---
 
-## 📁 Estrutura de Pastas do Back-end
+##  Estrutura de Pastas do Back-end
 
 ```text
 Floravel/
@@ -214,7 +214,7 @@ Floravel/
 
 ---
 
-## 🚀 Como Executar Localmente & Testes
+##  Como Executar Localmente & Testes
 
 ### Pré-requisitos
 * **JDK 21** (Maven Wrapper `./mvnw` já incluso no repositório)
@@ -235,7 +235,7 @@ Floravel/
 
 ---
 
-## 👥 Equipe Florável
+##  Equipe Florável
 
 <table align="center">
   <tr>
@@ -294,7 +294,7 @@ Floravel/
 
 ---
 
-## 🙏 Agradecimentos
+##  Agradecimentos
 
 Mais do que um projeto de tecnologia, o **Florável** marcou um dos momentos mais especiais da nossa trajetória no **Instituto PROA**. Cada linha de código, cada arquitetura desenhada e cada entrevista carrega histórias reais, superação e muita amizade.
 
@@ -307,5 +307,7 @@ Mais do que um projeto de tecnologia, o **Florável** marcou um dos momentos mai
 * **Débora** — obrigado por acreditar no nosso projeto, por toda a ajuda na construção do **pitch** e por tornar possível as **aulas de AWS** para as turmas do PROA, que foram decisivas para colocarmos o Florável na nuvem.
 * **Aurora** *(Professora de Comunicação)* — obrigado pelas aulas de português, pelo cuidado com os nossos currículos e por nos ensinar a comunicar nossa história e nosso pitch com confiança e verdade.
 * **Cláudia** *(Professora de Projeto)* — obrigado pela forma humana e organizada como conduziu toda a sequência do projeto até o resultado final e a grande apresentação do **Demo Day**.
+* **Bigode** *(Mentor)* — obrigado pelas diversas calls e dicas que foram extremamente importante para a construção do projeto e forma como moldamos ele.
+* **Vanessa** *(Mentora)* agradecemos pelo tempo, dedicação e atenção em cada mentoria. Seus feedbacks, orientações e sua visão foram essenciais
 
 > *Levaremos o aprendizado, os laços construídos e o orgulho de ter vivido essa jornada no **Instituto PROA** para toda a vida.* 🌸💚
