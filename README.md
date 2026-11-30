@@ -242,13 +242,13 @@ Floravel/
     <td align="center" width="200">
       <img src="./docs/equipe/daniel.jpg" width="115" height="115" alt="Daniel Expedito" /><br />
       <strong>Daniel Expedito</strong><br />
-      <sub>Desenvolvedor / IA</sub><br />
+      <sub>Desenvolvedor & IA</sub><br />
       <a href="https://www.linkedin.com/in/daniel-expedito/">LinkedIn</a>
     </td>
     <td align="center" width="200">
       <img src="./docs/equipe/luiz.jpg" width="115" height="115" alt="Luiz Gonzaga" /><br />
       <strong>Luiz Gonzaga</strong><br />
-      <sub>Desenvolvedor / UX &amp; UI</sub><br />
+      <sub>Desenvolvedor & UX/UI</sub><br />
       <a href="https://www.linkedin.com/in/luiz-filho-dev/">LinkedIn</a>
     </td>
     <td align="center" width="200">
