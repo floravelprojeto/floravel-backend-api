@@ -237,25 +237,25 @@ cp .env.example .env
 <table align="center">
   <tr>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Daniel" width="115" height="115" alt="Daniel Expedito" /><br />
+      <img src="./docs/equipe/daniel.jpg" width="115" height="115" alt="Daniel Expedito" /><br />
       <strong>Daniel Expedito</strong><br />
       <sub>Desenvolvedor</sub><br />
       <a href="#">LinkedIn</a>
     </td>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Luiz" width="115" height="115" alt="Luiz Gonzaga" /><br />
+      <img src="./docs/equipe/luiz.jpg" width="115" height="115" alt="Luiz Gonzaga" /><br />
       <strong>Luiz Gonzaga</strong><br />
       <sub>Desenvolvedor / UX &amp; UI</sub><br />
       <a href="#">LinkedIn</a>
     </td>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Maria+Rene" width="115" height="115" alt="Maria Rene" /><br />
+      <img src="./docs/equipe/maria.jpg" width="115" height="115" alt="Maria Rene" /><br />
       <strong>Maria Rene</strong><br />
       <sub>Desenvolvedora</sub><br />
       <a href="#">LinkedIn</a>
     </td>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Gabriela" width="115" height="115" alt="Gabriela Glicelio" /><br />
+      <img src="./docs/equipe/gabriela.jpg" width="115" height="115" alt="Gabriela Glicelio" /><br />
       <strong>Gabriela Glicelio</strong><br />
       <sub>Documentarista &amp; Financeiro</sub><br />
       <a href="#">LinkedIn</a>
@@ -263,25 +263,25 @@ cp .env.example .env
   </tr>
   <tr>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Adrielly" width="115" height="115" alt="Adrielly Soares" /><br />
+      <img src="./docs/equipe/adrielly.jpg" width="115" height="115" alt="Adrielly Soares" /><br />
       <strong>Adrielly Soares</strong><br />
       <sub>Product Owner (P.O.)</sub><br />
       <a href="#">LinkedIn</a>
     </td>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Gustavo" width="115" height="115" alt="Gustavo Kazuhiro" /><br />
+      <img src="./docs/equipe/gustavo.jpg" width="115" height="115" alt="Gustavo Kazuhiro" /><br />
       <strong>Gustavo Kazuhiro</strong><br />
       <sub>Desenvolvedor</sub><br />
       <a href="#">LinkedIn</a>
     </td>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Victor" width="115" height="115" alt="Victor" /><br />
+      <img src="./docs/equipe/victor.png" width="115" height="115" alt="Victor" /><br />
       <strong>Victor</strong><br />
       <sub>Scrum Master</sub><br />
       <a href="#">LinkedIn</a>
     </td>
     <td align="center" width="200">
-      <img src="https://via.placeholder.com/120?text=Gabriel" width="115" height="115" alt="Gabriel" /><br />
+      <img src="./docs/equipe/gabriel.jpg" width="115" height="115" alt="Gabriel" /><br />
       <strong>Gabriel</strong><br />
       <sub>Desenvolvedor</sub><br />
       <a href="#">LinkedIn</a>
