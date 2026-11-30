@@ -19,7 +19,7 @@
 | 🤱 **Espaço da Mãe (PWA)** | [mae.floravel.com.br](https://mae.floravel.com.br) | [Froravel-Front (`apps/mae`)](https://github.com/Daniellramos09/Froravel-Front) |
 | 🩺 **Portal do Terapeuta (CRP)** | [psicologo.floravel.com.br](https://psicologo.floravel.com.br) | [Froravel-Front (`apps/psicologo`)](https://github.com/Daniellramos09/Froravel-Front) |
 | 🏢 **Dashboard RH (B2B ESG)** | [rh.floravel.com.br](https://rh.floravel.com.br) | [Froravel-Front (`apps/rh`)](https://github.com/Daniellramos09/Froravel-Front) |
-| ⚙️ **API REST (Produção)** | `http://184.194.1.225:8080` *(via Proxy HTTPS Vercel `/api-backend`)* | AWS EC2 (`Ubuntu` + `systemd`) |
+| ⚙️ **API REST (Produção)** | Hospedada na **AWS EC2** *(via Proxy HTTPS Vercel)* | Ubuntu + `systemd` |
 | 📚 **Swagger / OpenAPI** | `/swagger-ui.html` · `/v3/api-docs` | Documentação interativa da API |
 | 🔗 **Canais Oficiais** | [Linktree](https://linktr.ee/floraveloficial) · [Instagram](https://www.instagram.com/floravel_oficial/) · [LinkedIn](https://www.linkedin.com/company/flor%C3%A1vel/) | Comunidade & Dossiê |
 
