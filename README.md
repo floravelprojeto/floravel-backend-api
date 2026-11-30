@@ -150,11 +150,6 @@ O schema relacional foi modelado com **JPA / Hibernate** (`Spring Data JPA`) uti
 erDiagram
     usuarios ||--o| maes : "perfil mãe"
     usuarios ||--o| psicologos : "perfil CRP"
-    empresas ||--o{ usuarios : "gestor RH (opcional)"
-    empresas ||--o{ licencas_colaboradoras : "emite"
-    maes |o--o{ licencas_colaboradoras : "ativa se B2B (0..N)"
-    empresas ||--o{ cartas_rh : "recebe"
-    maes |o--o{ cartas_rh : "envia se B2B (0..N)"
     maes ||--o{ resgates_flores : "troca saldo"
     maes ||--o{ respostas_edimburgo : "triagem EPDS"
     maes ||--o{ onboarding_mae : "preferências"
@@ -162,6 +157,11 @@ erDiagram
     maes ||--o{ agendamentos : "solicita"
     psicologos ||--o{ agendamentos : "atende"
     agendamentos ||--o| salas_reuniao : "gera sala"
+    maes |o--o{ licencas_colaboradoras : "ativa convite (opcional)"
+    maes |o--o{ cartas_rh : "envia carta (opcional)"
+    empresas ||--o{ licencas_colaboradoras : "emite licenças"
+    empresas ||--o{ cartas_rh : "recebe cartas"
+    usuarios }o--o| empresas : "somente gestor RH"
 ```
 
 > **Cadastro B2C independente & Firewall LGPD:** Uma mãe pode se cadastrar e usar toda a plataforma **sem vínculo com nenhuma empresa** (a relação com `licencas_colaboradoras` e `cartas_rh` é `0..N`, totalmente opcional). Além disso, **empresas não têm acesso às mães nem a dados clínicos individuais** — o RH visualiza apenas licenças emitidas e indicadores agregados com K-Anonimato ($K \ge 5$).
