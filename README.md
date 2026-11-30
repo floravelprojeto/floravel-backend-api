@@ -6,9 +6,6 @@
 
 # 🌸 Florável API — Back-end, Arquitetura & Engenharia de Software
 
-> *“Quando nasce um bebê, todos os olhares se voltam para ele. Mas quem olha para a mãe?”*  
-> Núcleo de APIs RESTful, segurança LGPD, mensageria serverless e persistência relacional da plataforma **Florável** — desenvolvida no **Instituto PROA** para o **Demo Day**, unindo acolhimento humano (B2C) e sustentabilidade corporativa ESG (B2B).
-
 ---
 
 ##  Ecossistema & Portais em Produção
@@ -22,25 +19,6 @@
 |  **API REST (Produção)** | Hospedada na **AWS EC2** *(via Proxy HTTPS Vercel)* | Ubuntu + `systemd` |
 |  **Swagger / OpenAPI** | `/swagger-ui.html` · `/v3/api-docs` | Documentação interativa da API |
 |  **Canais Oficiais** | [Linktree](https://linktr.ee/floraveloficial) · [Instagram](https://www.instagram.com/floravel_oficial/) · [LinkedIn](https://www.linkedin.com/company/flor%C3%A1vel/) | Comunidade & Dossiê |
-
----
-
-##  O Problema, Objetivo & Os 3 Pilares
-
-Na gestação e no puerpério, **todos olham para o bebê, mas quase ninguém olha para a mãe**. Por trás dos sorrisos esperados pela sociedade, milhares de mulheres enfrentam solidão, culpa, exaustão e depressão pós-parto em silêncio — muitas vezes sem rede de apoio e sem condições financeiras para buscar terapia.
-
-Em uma das entrevistas com nossa persona, ouvimos um relato que resume essa invisibilidade: **ela procurou o hospital diversas vezes passando mal, mas em todas ouvia a mesma resposta automática de que “era apenas da gravidez”. Somente na terceira ida descobriu que estava com COVID-19.**
-
-Para validar essa dor em campo no **Instituto PROA**:
-* ** 150 respostas de mães:** ouvimos e pesquisamos com mães reais sobre falta de escuta, medo de julgamento e dificuldade de acesso a cuidado psicológico.
-* ** Entrevistas com psicólogos(as):** validamos o rigor ético do **CFP** (Resoluções nº 010/2005 e 011/2018), a triagem clínica pela **Escala de Edimburgo (EPDS)** e o sigilo absoluto de prontuário.
-
-###  Objetivo & 3 Pilares
-Devolver voz, cuidado e pertencimento à mãe por meio de uma infraestrutura segura que conecta mães a psicólogas verificadas pelo CRP e viabiliza impacto social via **Florável Corporate (B2B/ESG)**:
-
-* ** Acolher:** Espaço seguro de escuta, conteúdos curados, canal de denúncias e cartas corporativas para o RH.
-* ** Perceber:** Diário emocional, acompanhamento longitudinal e triagem **EPDS** determinística com rota imediata para **CVV 188 / SAMU 192** em risco elevado.
-* ** Conectar:** Rodas de conversa temáticas (com chat em tempo real), comunidade solidária, **Clube de Flores** e conexão direta com psicólogas com CRP ativo.
 
 ---
 
@@ -293,21 +271,5 @@ Floravel/
 </table>
 
 ---
-
-##  Agradecimentos
-
-Mais do que um projeto de tecnologia, o **Florável** marcou um dos momentos mais especiais da nossa trajetória no **Instituto PROA**. Cada linha de código, cada arquitetura desenhada e cada entrevista carrega histórias reais, superação e muita amizade.
-
-### À Nossa Equipe & À Turma 5 (Equipe 5)
-* **Aos 8 integrantes da Florável:** **Daniel Expedito**, **Luiz Gonzaga**, **Maria Rene**, **Gabriela Glicelio**, **Adrielly Soares**, **Gustavo Kazuhiro**, **Victor** e **Gabriel** — obrigado por nunca soltarem a mão um do outro nos momentos de pressão, por transformarem noites cansativas em aprendizado e por acreditarem desde o primeiro dia que podíamos criar algo com propósito real.
-* **À Equipe 5 e às demais equipes da Turma 5 de Java:** nosso carinho e gratidão imensa a todos os colegas que dividiram essa caminhada com a gente. Obrigado por cada ensinamento compartilhado, pelas trocas entre equipes, pelas dicas nos momentos em que o código travava e, acima de tudo, por tornarem o nosso ambiente muito mais leve, acolhedor e divertido todos os dias.
-
-### Aos Professores que Fizeram Parte dessa História
-* **Gabriel Augusto** — *(Professor da Turma 5 de Java)* — foi quem passou mais tempo ao nosso lado nessa jornada. Obrigado de coração por cada ensinamento, por cada dica que nos destravou e por dedicar tanto do seu tempo e paciência para nos ver crescer como profissionais e como pessoas.
-* **Débora** — obrigado por acreditar no nosso projeto, por toda a ajuda na construção do **pitch** e por tornar possível as **aulas de AWS** para as turmas do PROA, que foram decisivas para colocarmos o Florável na nuvem.
-* **Aurora** *(Professora de Comunicação)* — obrigado pelas aulas de português, pelo cuidado com os nossos currículos e por nos ensinar a comunicar nossa história e nosso pitch com confiança e verdade.
-* **Cláudia** *(Professora de Projeto)* — obrigado pela forma humana e organizada como conduziu toda a sequência do projeto até o resultado final e a grande apresentação do **Demo Day**.
-* **Bigode** *(Mentor)* — obrigado pelas diversas calls e dicas que foram extremamente importante para a construção do projeto e forma como moldamos ele.
-* **Vanessa** *(Mentora)* — agradecemos pelo tempo, dedicação e atenção em cada mentoria. Seus feedbacks, orientações e sua visão foram essenciais
 
 > *Levaremos o aprendizado, os laços construídos e o orgulho de ter vivido essa jornada no **Instituto PROA** para toda a vida.* 🌸💚
