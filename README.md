@@ -254,7 +254,7 @@ Floravel/
     <td align="center" width="200">
       <img src="./docs/equipe/maria.jpg" width="115" height="115" alt="Maria Rene" /><br />
       <strong>Maria Rene</strong><br />
-      <sub>Desenvolvedora</sub><br />
+      <sub>Desenvolvedora & Marketing </sub><br />
       <a href="https://www.linkedin.com/in/mariaborda">LinkedIn</a>
     </td>
     <td align="center" width="200">
