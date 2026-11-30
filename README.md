@@ -219,8 +219,7 @@ Floravel/
 * **MySQL 8.0** *(opcional em dev se configurar H2, obrigatório para ambiente completo)*
 
 ```bash
-# 1. Configurar variáveis de ambiente (copie .env.example para .env ou exporte no shell)
-cp .env.example .env
+# 1. Configure as variáveis de ambiente no sistema (SPRING_DATASOURCE_*, FLORAVEL_JWT_SECRET, etc.)
 
 # 2. Executar a suíte completa de testes automatizados (87 testes JUnit 5 + H2)
 ./mvnw test
