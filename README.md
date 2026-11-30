@@ -240,7 +240,7 @@ Floravel/
     <td align="center" width="200">
       <img src="./docs/equipe/daniel.jpg" width="115" height="115" alt="Daniel Expedito" /><br />
       <strong>Daniel Expedito</strong><br />
-      <sub>Desenvolvedor</sub><br />
+      <sub>Desenvolvedor / IA</sub><br />
       <a href="#">LinkedIn</a>
     </td>
     <td align="center" width="200">
