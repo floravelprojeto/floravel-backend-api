@@ -303,11 +303,11 @@ Mais do que um projeto de tecnologia, o **Florável** marcou um dos momentos mai
 * **À Equipe 5 e às demais equipes da Turma 5 de Java:** nosso carinho e gratidão imensa a todos os colegas que dividiram essa caminhada com a gente. Obrigado por cada ensinamento compartilhado, pelas trocas entre equipes, pelas dicas nos momentos em que o código travava e, acima de tudo, por tornarem o nosso ambiente muito mais leve, acolhedor e divertido todos os dias.
 
 ### Aos Professores que Fizeram Parte dessa História
-* **Gabriel Augusto** *(Professor da Turma 5 de Java)* — foi quem passou mais tempo ao nosso lado nessa jornada. Obrigado de coração por cada ensinamento, por cada dica que nos destravou e por dedicar tanto do seu tempo e paciência para nos ver crescer como profissionais e como pessoas.
+* **Gabriel Augusto** — *(Professor da Turma 5 de Java)* — foi quem passou mais tempo ao nosso lado nessa jornada. Obrigado de coração por cada ensinamento, por cada dica que nos destravou e por dedicar tanto do seu tempo e paciência para nos ver crescer como profissionais e como pessoas.
 * **Débora** — obrigado por acreditar no nosso projeto, por toda a ajuda na construção do **pitch** e por tornar possível as **aulas de AWS** para as turmas do PROA, que foram decisivas para colocarmos o Florável na nuvem.
 * **Aurora** *(Professora de Comunicação)* — obrigado pelas aulas de português, pelo cuidado com os nossos currículos e por nos ensinar a comunicar nossa história e nosso pitch com confiança e verdade.
 * **Cláudia** *(Professora de Projeto)* — obrigado pela forma humana e organizada como conduziu toda a sequência do projeto até o resultado final e a grande apresentação do **Demo Day**.
 * **Bigode** *(Mentor)* — obrigado pelas diversas calls e dicas que foram extremamente importante para a construção do projeto e forma como moldamos ele.
-* **Vanessa** *(Mentora)* agradecemos pelo tempo, dedicação e atenção em cada mentoria. Seus feedbacks, orientações e sua visão foram essenciais
+* **Vanessa** *(Mentora)* — agradecemos pelo tempo, dedicação e atenção em cada mentoria. Seus feedbacks, orientações e sua visão foram essenciais
 
 > *Levaremos o aprendizado, os laços construídos e o orgulho de ter vivido essa jornada no **Instituto PROA** para toda a vida.* 🌸💚
