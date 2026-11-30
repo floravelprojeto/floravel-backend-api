@@ -273,19 +273,19 @@ Floravel/
     </td>
     <td align="center" width="200">
       <img src="./docs/equipe/gustavo.jpg" width="115" height="115" alt="Gustavo Kazuhiro" /><br />
-      <strong>Gustavo Kazuhiro</strong><br />
+      <strong>Gustavo Kazuhiro &amp; Marketing</strong><br />
       <sub>Desenvolvedor</sub><br />
       <a href="https://www.linkedin.com/in/gustavoaragaki">LinkedIn</a>
     </td>
     <td align="center" width="200">
       <img src="./docs/equipe/victor.png" width="115" height="115" alt="Victor" /><br />
       <strong>Victor</strong><br />
-      <sub>Scrum Master</sub><br />
+      <sub>Scrum Master &amp; Dados</sub><br/>
       <a href="https://www.linkedin.com/in/vitelasmarques/">LinkedIn</a>
     </td>
     <td align="center" width="200">
       <img src="./docs/equipe/gabriel.jpg" width="115" height="115" alt="Gabriel" /><br />
-      <strong>Gabriel</strong><br />
+      <strong>Gabriel &amp; Vendas</strong><br />
       <sub>Desenvolvedor</sub><br />
       <a href="https://www.linkedin.com/in/gabrielazevedo02/">LinkedIn</a>
     </td>
