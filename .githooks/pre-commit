@@ -1,0 +1,96 @@
+#!/bin/sh
+# ==============================================================================
+# Florável - pre-commit anti-segredos
+# Bloqueia o commit quando o stage contém arquivos de segredo ou chaves conhecidas.
+#
+# Ativação (uma vez por clone):   git config core.hooksPath .githooks
+# Falso positivo numa linha:      acrescente o comentário  secret-scan:allow
+# Emergência (evite):             git commit --no-verify
+# ==============================================================================
+
+set -f   # sem expansão de glob: os padrões abaixo contêm [ ] *
+fail=0
+SELF=".githooks/pre-commit"
+
+red() { printf '\033[31m%s\033[0m\n' "$1"; }
+
+# ------------------------------------------------------------------------------
+# 1. Gitleaks (se instalado) - regras mais completas
+# ------------------------------------------------------------------------------
+if command -v gitleaks >/dev/null 2>&1; then
+  if gitleaks help git >/dev/null 2>&1; then
+    gitleaks git --pre-commit --staged --redact --no-banner || fail=1
+  else
+    gitleaks protect --staged --redact --no-banner || fail=1
+  fi
+fi
+
+# ------------------------------------------------------------------------------
+# 2. Arquivos que nunca devem ser versionados
+# ------------------------------------------------------------------------------
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+old_ifs=$IFS
+IFS='
+'
+for f in $staged; do
+  base=$(basename "$f")
+  case "$base" in
+    .env.example|*.env.example) continue ;;
+  esac
+  if printf '%s' "$base" | grep -Eiq '^\.env(\..+)?$|\.(pem|key|p12|pfx|jks|keystore|tfstate)$|^id_(rsa|dsa|ecdsa|ed25519)|^credentials(\..+)?$|^application-(prod|local)\.properties$|^service-account.*\.json$'; then
+    red "[secret-scan] Arquivo sensível no stage: $f"
+    fail=1
+  fi
+done
+
+# ------------------------------------------------------------------------------
+# 3. Conteúdo: padrões de chaves conhecidas nas linhas adicionadas
+# ------------------------------------------------------------------------------
+PATTERNS='(AKIA|ASIA)[A-Z0-9]{16}
+aws_secret_access_key[[:space:]]*[=:][[:space:]]*[A-Za-z0-9/+]{30,}
+-----BEGIN ([A-Z]+ )?PRIVATE KEY-----
+xkeysib-[a-f0-9]{30,}
+xsmtpsib-[a-f0-9]{30,}
+GOCSPX-[A-Za-z0-9_-]{10,}
+AIza[0-9A-Za-z_-]{35}
+(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36}
+github_pat_[A-Za-z0-9_]{30,}
+sk-(ant-|proj-)?[A-Za-z0-9_-]{32,}
+xox[abprs]-[A-Za-z0-9-]{10,}
+eyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{20,}'
+
+for f in $staged; do
+  [ "$f" = "$SELF" ] && continue
+  added=$(git diff --cached -U0 --no-color -- "$f" | grep -E '^\+' | grep -Ev '^\+\+\+' | grep -v 'secret-scan:allow')
+  [ -z "$added" ] && continue
+
+  for p in $PATTERNS; do
+    hit=$(printf '%s\n' "$added" | grep -Eo -- "$p" | head -n 1)
+    if [ -n "$hit" ]; then
+      red "[secret-scan] Possível segredo em $f: $(printf '%s' "$hit" | cut -c1-6)****"
+      fail=1
+    fi
+  done
+
+  # Senhas/segredos literais atribuídos em arquivos de configuração
+  case "$f" in
+    *.properties|*.env|*.env.*|*.yml|*.yaml|*.toml|*.ini|*.cfg|*.conf)
+      case "$f" in *.env.example) continue ;; esac
+      lit=$(printf '%s\n' "$added" | grep -Ev '^\+[[:space:]]*[#;]' | grep -Ei '(password|passwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)[A-Za-z_]*[[:space:]]*=[[:space:]]*[^$[:space:]{<][^[:space:]]{5,}' | head -n 1)
+      if [ -n "$lit" ]; then
+        red "[secret-scan] Valor literal de segredo em $f (use variável de ambiente \${...})"
+        fail=1
+      fi
+      ;;
+  esac
+done
+IFS=$old_ifs
+
+if [ "$fail" -ne 0 ]; then
+  echo ""
+  red "Commit bloqueado: remova o segredo do stage (git restore --staged <arquivo>)."
+  echo "Se a chave real já foi exposta em algum lugar, ROTACIONE-A no provedor (AWS, Brevo, Google...)."
+  exit 1
+fi
+exit 0

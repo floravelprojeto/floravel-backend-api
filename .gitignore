@@ -38,3 +38,22 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Chaves, certificados e credenciais ###
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+.aws/
+credentials
+credentials.*
+service-account*.json
+*.tfstate
+*.tfstate.*
+
+### CodeGraph (índice local com trechos do código) ###
+.codegraph/

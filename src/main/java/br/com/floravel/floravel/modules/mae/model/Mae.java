@@ -44,4 +44,8 @@ public class Mae {
     @Builder.Default
     @Column(name = "status_salvaguarda", length = 50, nullable = false)
     private String statusSalvaguarda = "REGULAR";
+
+    @Builder.Default
+    @Column(name = "saldo_flores", nullable = false)
+    private Integer saldoFlores = 12;
 }

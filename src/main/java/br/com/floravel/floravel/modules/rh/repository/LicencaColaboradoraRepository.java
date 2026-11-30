@@ -12,5 +12,6 @@ public interface LicencaColaboradoraRepository extends JpaRepository<LicencaCola
     List<LicencaColaboradora> findByEmpresaId(String empresaId);
     List<LicencaColaboradora> findByEmpresaIdOrderByDataConviteDesc(String empresaId);
     Optional<LicencaColaboradora> findByTokenConvite(String tokenConvite);
+    Optional<LicencaColaboradora> findFirstByMaeIdAndStatusOrderByDataAtivacaoDesc(String maeId, String status);
     boolean existsByEmpresaIdAndEmailCorporativo(String empresaId, String emailCorporativo);
 }
